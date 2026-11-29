@@ -50,8 +50,9 @@
       .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 32px; }
       nav { position: sticky; top: 16px; flex-direction: column; flex-wrap: nowrap; }
       nav a { justify-content: space-between; border-radius: 14px; }
-      .content { padding-top: 56px; }
-      .content .panel:first-child { margin-top: 0; }
+      /* A gap, not margins: hidden panels take none, so the shown panel starts at the same height whatever the system. */
+      .content { display: flex; flex-direction: column; gap: 24px; padding-top: 56px; }
+      .content .panel { margin-top: 0; }
       .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
       .product + .product { border-top: 0; }
       footer { grid-column: 2; }
@@ -135,8 +136,8 @@
             <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
             <p class="what">Répond pour vous depuis cet ordinateur <span class="en" lang="en">Answers for you from this computer</span></p>
             <div class="packages">
-              <a class="button" data-package="deb" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.deb" rel="noopener" aria-label="Télécharger le .deb (x86 64) : Positron AC pour Linux"><span>Télécharger le .deb (x86 64)</span></a>
-              <a class="button secondary" data-package="rpm" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.rpm" rel="noopener" aria-label="Télécharger le .rpm (x86 64) : Positron AC pour Linux"><span>Télécharger le .rpm (x86 64)</span></a>
+              <a class="button" data-package="deb" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.deb" rel="noopener" aria-label="Télécharger le .deb (x86-64) : Positron AC pour Linux"><span>Télécharger le .deb (x86-64)</span></a>
+              <a class="button secondary" data-package="rpm" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.rpm" rel="noopener" aria-label="Télécharger le .rpm (x86-64) : Positron AC pour Linux"><span>Télécharger le .rpm (x86-64)</span></a>
             </div>
           </div>
         </div>
