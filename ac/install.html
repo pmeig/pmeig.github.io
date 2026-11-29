@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Installer AC – Install AC</title>
+  <meta name="description" content="Installer Asimov AC et Positron AC sur votre appareil. Install Asimov AC and Positron AC on your device.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a1c">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .install { max-width: 30rem; }
+    .en { color: var(--ac-dim); font-size: 0.88em; font-weight: 400; }
+    h1 .en, .what .en, .hint .en, .note .en { display: block; }
+    h1 .en { font-size: 0.95rem; letter-spacing: normal; line-height: 1.6; }
+    .label { margin: 24px 0 8px; font-weight: 600; }
+
+    /* System choice: pills that wrap on a phone, a column on a wide screen. */
+    nav a { gap: 8px; }
+    nav a[aria-current="true"] { background: var(--ac-lilac); border-color: var(--ac-lilac); color: var(--ac-on-lilac); }
+    .tag { padding: 0 8px; border: 1px solid var(--ac-edge); border-radius: 999px; background: var(--ac-on-lilac); color: var(--ac-lilac); font-size: 0.72rem; font-weight: 600; line-height: 1.7; text-transform: uppercase; }
+
+    .panel { scroll-margin-top: 16px; }
+    .panel h2 { margin: 12px 0 4px; font-size: 1.25rem; }
+    .product { min-width: 0; padding: 12px 0; }
+    .product + .product { border-top: 1px solid var(--ac-edge); }
+    .product h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 1.05rem; font-weight: 600; }
+    .product h3 img { display: block; width: 32px; height: 32px; border-radius: 8px; }
+    .what, .hint { margin: 4px 0; color: var(--ac-dim); font-size: 0.95rem; }
+    .note { margin: 4px 0; padding: 12px; border-radius: 12px; background: var(--ac-solid); }
+
+    /* Buttons: the text stays in one span so that the spaces around the separator are kept. */
+    .product .button { margin: 8px 0; text-align: center; }
+    button.button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--ac-touch); padding: 10px 20px; border: 1px solid transparent; border-radius: 24px; font: 600 1rem var(--ac-font); cursor: pointer; }
+    .product .button.secondary { background: var(--ac-solid); border-color: var(--ac-edge); color: var(--ac-text); }
+    .product .button.secondary:hover { border-color: var(--ac-violet); }
+    .button:not(.secondary) .en { color: inherit; }
+
+    code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+    .address { display: block; margin: 8px 0; user-select: all; }
+    [role="status"] { margin: 4px 0; }
+    [role="status"]:empty { margin: 0; }
+    [role="status"] .en { display: inline; }
+    footer a { display: inline-flex; align-items: center; min-height: var(--ac-touch); }
+    footer { margin-top: 16px; }
+
+    @media (min-width: 1024px) {
+      .install { max-width: 68rem; }
+      .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 32px; }
+      nav { position: sticky; top: 16px; flex-direction: column; flex-wrap: nowrap; }
+      nav a { justify-content: space-between; border-radius: 14px; }
+      /* A gap, not margins: hidden panels take none, so the shown panel starts at the same height whatever the system. */
+      .content { display: flex; flex-direction: column; gap: 24px; padding-top: 56px; }
+      .content .panel { margin-top: 0; }
+      .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
+      .product + .product { border-top: 0; }
+      footer { grid-column: 2; }
+      .below { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 32px; }
+    }
+    @media (forced-colors: active) {
+      nav a[aria-current="true"] { border: 3px solid Highlight; }
+      button.button { border: 1px solid ButtonText; }
+    }
+  </style>
+</head>
+<body class="ac-page install">
+  <header class="ac-brand"><img src="asimov-ac-mark.svg" alt="" width="44" height="44"><span>AC</span></header>
+
+  <main class="layout">
+    <div class="side">
+      <h1>Installer AC <span class="en" lang="en">Install AC</span></h1>
+      <p class="label" id="device">Votre appareil <span class="en" lang="en"> · Your device</span></p>
+      <nav aria-labelledby="device" id="systems">
+        <a href="#windows">Windows</a>
+        <a href="#macos">macOS</a>
+        <a href="#linux">Linux</a>
+        <a href="#android">Android</a>
+        <a href="#iphone">iPhone, iPad</a>
+      </nav>
+    </div>
+
+    <!-- Without JavaScript every panel is shown. Each download address is written once, here (the web app one: Android and iPhone panels). -->
+    <div class="content">
+      <section class="panel" id="windows" aria-labelledby="windows-title">
+        <h2 id="windows-title">Windows</h2>
+        <div class="rows">
+          <div class="product">
+            <h3><img src="asimov-ac-mark.svg" alt="" width="32" height="32">Asimov AC</h3>
+            <p class="what">L’application AC <span class="en" lang="en">The AC app</span></p>
+            <a class="button" href="https://apps.microsoft.com/detail/9NDV21MWS379" rel="noopener" aria-label="Installer Asimov AC depuis le Microsoft Store"><span>Microsoft Store</span></a>
+          </div>
+          <div class="product">
+            <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
+            <p class="what">Répond pour vous depuis cet ordinateur <span class="en" lang="en">Answers for you from this computer</span></p>
+            <a class="button" href="https://apps.microsoft.com/detail/9N5W0Z9WRPTG" rel="noopener" aria-label="Installer Positron AC depuis le Microsoft Store"><span>Microsoft Store</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="macos" aria-labelledby="macos-title">
+        <h2 id="macos-title">macOS</h2>
+        <div class="rows">
+          <div class="product">
+            <h3><img src="asimov-ac-mark.svg" alt="" width="32" height="32">Asimov AC</h3>
+            <p class="what">L’application AC <span class="en" lang="en">The AC app</span></p>
+            <a class="button" href="https://pmeig-ac.duckdns.org:18443/downloads/asimov-ac/latest/Asimov-AC.dmg" rel="noopener" aria-label="Télécharger le .dmg · Download : Asimov AC pour Mac Apple silicon"><span>Télécharger le .dmg <span class="en" lang="en"> · Download</span></span></a>
+            <p class="hint">Mac Apple silicon (M1 et suivants) uniquement&nbsp;; non signé&nbsp;: clic droit puis Ouvrir. <span class="en" lang="en">Apple silicon Macs only; unsigned: right-click then Open.</span></p>
+          </div>
+          <div class="product">
+            <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
+            <p class="what">Répond pour vous depuis cet ordinateur <span class="en" lang="en">Answers for you from this computer</span></p>
+            <a class="button" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.dmg" rel="noopener" aria-label="Télécharger Positron AC pour Mac Apple silicon (M1…) (.dmg)"><span>Mac Apple silicon (M1…)</span></a>
+            <a class="button secondary" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC_x64.dmg" rel="noopener" aria-label="Télécharger Positron AC pour Mac Intel (.dmg)"><span>Mac Intel</span></a>
+            <p class="hint">Quel Mac&nbsp;? Menu Pomme, «&nbsp;À propos de ce Mac&nbsp;»&nbsp;: Puce ou Processeur. Non signé&nbsp;: clic droit puis Ouvrir. <span class="en" lang="en">Which Mac? Apple menu, “About This Mac”: Chip or Processor. Unsigned: right-click then Open.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="linux" aria-labelledby="linux-title">
+        <h2 id="linux-title">Linux</h2>
+        <div class="rows">
+          <div class="product">
+            <h3><img src="asimov-ac-mark.svg" alt="" width="32" height="32">Asimov AC</h3>
+            <p class="what">L’application AC <span class="en" lang="en">The AC app</span></p>
+            <div class="packages">
+              <a class="button" data-package="deb" href="https://pmeig-ac.duckdns.org:18443/downloads/asimov-ac/latest/Asimov-AC.deb" rel="noopener" aria-label="Télécharger le .deb : Asimov AC pour Linux"><span>Télécharger le .deb</span></a>
+              <a class="button secondary" data-package="rpm" href="https://pmeig-ac.duckdns.org:18443/downloads/asimov-ac/latest/Asimov-AC.rpm" rel="noopener" aria-label="Télécharger le .rpm : Asimov AC pour Linux"><span>Télécharger le .rpm</span></a>
+            </div>
+            <div class="packages">
+              <p class="hint" data-package="deb"><code>sudo apt install ./Asimov-AC.deb</code></p>
+              <p class="hint" data-package="rpm"><code>sudo dnf install ./Asimov-AC.rpm</code></p>
+            </div>
+          </div>
+          <div class="product">
+            <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
+            <p class="what">Répond pour vous depuis cet ordinateur <span class="en" lang="en">Answers for you from this computer</span></p>
+            <div class="packages">
+              <a class="button" data-package="deb" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.deb" rel="noopener" aria-label="Télécharger le .deb (x86-64) : Positron AC pour Linux"><span>Télécharger le .deb (x86-64)</span></a>
+              <a class="button secondary" data-package="rpm" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.rpm" rel="noopener" aria-label="Télécharger le .rpm (x86-64) : Positron AC pour Linux"><span>Télécharger le .rpm (x86-64)</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="android" aria-labelledby="android-title">
+        <h2 id="android-title">Android</h2>
+        <div class="rows">
+          <div class="product">
+            <h3><img src="asimov-ac-mark.svg" alt="" width="32" height="32">Asimov AC</h3>
+            <p class="what">L’application AC <span class="en" lang="en">The AC app</span></p>
+            <a class="button" href="https://pmeig-ac.duckdns.org:18443/" rel="noopener" aria-label="Ouvrir l’application web Asimov AC"><span>Ouvrir l’application web</span></a>
+            <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.pmeig.ac" rel="noopener" aria-label="Installer Asimov AC depuis Google Play (testeurs)"><span>Google Play (testeurs)</span></a>
+          </div>
+          <div class="product">
+            <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
+            <p class="note">Uniquement sur ordinateur&nbsp;: ouvrez cette page sur Windows, macOS ou Linux. <span class="en" lang="en">Computer only: open this page on Windows, macOS or Linux.</span></p>
+            <button type="button" class="button secondary" data-copy aria-label="Copier le lien · Copy link : page à ouvrir sur un ordinateur pour Positron AC" hidden><span>Copier le lien <span class="en" lang="en"> · Copy link</span></span></button>
+            <p class="hint" role="status"></p>
+            <code class="address">https://pmeig.github.io/ac/install</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="iphone" aria-labelledby="iphone-title">
+        <h2 id="iphone-title">iPhone, iPad</h2>
+        <div class="rows">
+          <div class="product">
+            <h3><img src="asimov-ac-mark.svg" alt="" width="32" height="32">Asimov AC</h3>
+            <p class="what">L’application AC <span class="en" lang="en">The AC app</span></p>
+            <a class="button" href="https://pmeig-ac.duckdns.org:18443/" rel="noopener" aria-label="Ouvrir l’application web Asimov AC"><span>Ouvrir l’application web</span></a>
+            <p class="hint">Dans Safari&nbsp;: Partager, puis «&nbsp;Sur l’écran d’accueil&nbsp;». <span class="en" lang="en">In Safari: Share, then “Add to Home Screen”.</span></p>
+          </div>
+          <div class="product">
+            <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
+            <p class="note">Uniquement sur ordinateur&nbsp;: ouvrez cette page sur Windows, macOS ou Linux. <span class="en" lang="en">Computer only: open this page on Windows, macOS or Linux.</span></p>
+            <button type="button" class="button secondary" data-copy aria-label="Copier le lien · Copy link : page à ouvrir sur un ordinateur pour Positron AC" hidden><span>Copier le lien <span class="en" lang="en"> · Copy link</span></span></button>
+            <p class="hint" role="status"></p>
+            <code class="address">https://pmeig.github.io/ac/install</code>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="below">
+    <footer><a href="https://pmeig-ac.duckdns.org:18443/downloads/" rel="noopener"><span>Toutes les versions <span class="en" lang="en"> · All versions</span></span></a></footer>
+  </div>
+
+  <script>
+    (function () {
+      // Which system? Same order as join.html: iPadOS may announce itself as a Mac, Android also contains "Linux".
+      // The Mac processor (Apple silicon or Intel) is never guessed: a browser cannot tell.
+      function osOf(ua, touchPoints, platform) {
+        var p = (platform || '').toLowerCase();
+        if (/iPhone|iPad|iPod/i.test(ua)) return 'iphone';
+        if (/Android/i.test(ua) || p === 'android') return 'android';
+        if (/Macintosh|Mac OS X/i.test(ua) && touchPoints > 1) return 'iphone';
+        if ((/Windows NT/i.test(ua) && !/Windows Phone/i.test(ua)) || p === 'windows') return 'windows';
+        if (/CrOS/i.test(ua) || p === 'chrome os') return 'other';
+        if (/Macintosh|Mac OS X/i.test(ua) || p === 'macos') return 'macos';
+        if (/Linux|X11/i.test(ua) || p === 'linux') return 'linux';
+        return 'other';
+      }
+
+      function all(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
+
+      // Copy the address of this page, to open it on a computer.
+      var address = location.href.split('#')[0];
+      all('[data-copy]').forEach(function (button) {
+        var status = button.parentNode.querySelector('[role="status"]');
+        var shown = button.parentNode.querySelector('.address');
+        shown.textContent = address;
+        shown.hidden = true;
+        button.hidden = false;
+        function say(french, english) {
+          var en = document.createElement('span');
+          en.className = 'en';
+          en.lang = 'en';
+          en.textContent = ' · ' + english;
+          status.textContent = french + ' ';
+          status.appendChild(en);
+        }
+        function refused() {
+          shown.hidden = false;
+          say('La copie n’a pas abouti : sélectionnez l’adresse ci-dessous.', 'Copy failed: select the address below.');
+        }
+        button.addEventListener('click', function () {
+          status.textContent = '';
+          if (!navigator.clipboard) { refused(); return; }
+          navigator.clipboard.writeText(address).then(function () {
+            shown.hidden = true;
+            say('Lien copié', 'Link copied');
+          }, refused);
+        });
+      });
+
+      // The package family named by the browser comes first (.deb when it does not say).
+      if (/Fedora|SUSE|Red ?Hat|CentOS/i.test(navigator.userAgent)) {
+        all('.packages').forEach(function (group) {
+          group.insertBefore(group.querySelector('[data-package="rpm"]'), group.firstElementChild);
+          all('a[data-package]', group).forEach(function (a) {
+            a.classList.toggle('secondary', a.getAttribute('data-package') !== 'rpm');
+          });
+        });
+      }
+
+      var uaPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      var detected = osOf(navigator.userAgent, navigator.maxTouchPoints || 0, uaPlatform);
+      // Unknown system: the page stays as it is without JavaScript, everything shown.
+      if (detected === 'other') return;
+
+      var nav = document.getElementById('systems');
+      var pills = all('a', nav);
+      var panels = all('.panel');
+      function pillOf(os) { return nav.querySelector('a[href="#' + os + '"]'); }
+
+      function show(os) {
+        panels.forEach(function (panel) { panel.hidden = panel.id !== os; });
+        pills.forEach(function (pill) {
+          if (pill === pillOf(os)) pill.setAttribute('aria-current', 'true');
+          else pill.removeAttribute('aria-current');
+        });
+      }
+
+      var first = pillOf(detected);
+      var tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = 'détecté';
+      first.appendChild(document.createTextNode(' '));
+      first.appendChild(tag);
+      nav.insertBefore(first, nav.firstElementChild);
+
+      // An address ending in #<system> chooses that system.
+      function asked() {
+        var os = location.hash.slice(1);
+        return panels.some(function (panel) { return panel.id === os; }) ? os : '';
+      }
+      show(asked() || detected);
+      window.addEventListener('hashchange', function () { if (asked()) show(asked()); });
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function (event) {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          var os = pill.getAttribute('href').slice(1);
+          history.replaceState(null, '', '#' + os);
+          show(os);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
