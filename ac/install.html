@@ -42,8 +42,7 @@
     [role="status"] { margin: 4px 0; }
     [role="status"]:empty { margin: 0; }
     [role="status"] .en { display: inline; }
-    .links { display: flex; flex-wrap: wrap; column-gap: 20px; margin: 4px 0; }
-    .links a, footer a { display: inline-flex; align-items: center; min-height: var(--ac-touch); }
+    footer a { display: inline-flex; align-items: center; min-height: var(--ac-touch); }
     footer { margin-top: 16px; }
 
     @media (min-width: 1024px) {
@@ -80,7 +79,7 @@
       </nav>
     </div>
 
-    <!-- Without JavaScript every panel is shown. Each download address is written once, here. -->
+    <!-- Without JavaScript every panel is shown. Each download address is written once, here (the web app one: Android and iPhone panels). -->
     <div class="content">
       <section class="panel" id="windows" aria-labelledby="windows-title">
         <h2 id="windows-title">Windows</h2>
@@ -139,10 +138,6 @@
               <a class="button" data-package="deb" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.deb" rel="noopener" aria-label="Télécharger le .deb (x86 64) : Positron AC pour Linux"><span>Télécharger le .deb (x86 64)</span></a>
               <a class="button secondary" data-package="rpm" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.rpm" rel="noopener" aria-label="Télécharger le .rpm (x86 64) : Positron AC pour Linux"><span>Télécharger le .rpm (x86 64)</span></a>
             </div>
-            <p class="links">
-              <a href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC_arm64.deb" rel="noopener" aria-label="ARM .deb : Positron AC pour Linux">ARM .deb</a>
-              <a href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC_aarch64.rpm" rel="noopener" aria-label="ARM .rpm : Positron AC pour Linux">ARM .rpm</a>
-            </p>
           </div>
         </div>
       </section>
@@ -153,7 +148,8 @@
           <div class="product">
             <h3><img src="asimov-ac-mark.svg" alt="" width="32" height="32">Asimov AC</h3>
             <p class="what">L’application AC <span class="en" lang="en">The AC app</span></p>
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.pmeig.ac" rel="noopener" aria-label="Installer Asimov AC depuis Google Play"><span>Google Play</span></a>
+            <a class="button" href="https://pmeig-ac.duckdns.org:18443/" rel="noopener" aria-label="Ouvrir l’application web Asimov AC"><span>Ouvrir l’application web</span></a>
+            <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.pmeig.ac" rel="noopener" aria-label="Installer Asimov AC depuis Google Play (testeurs)"><span>Google Play (testeurs)</span></a>
           </div>
           <div class="product">
             <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
