@@ -38,7 +38,8 @@
     .button:not(.secondary) .en { color: inherit; }
 
     code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
-    .address { display: block; margin: 8px 0; user-select: all; }
+    .address, .command code { user-select: all; }
+    .address { display: block; margin: 8px 0; }
     [role="status"] { margin: 4px 0; }
     [role="status"]:empty { margin: 0; }
     [role="status"] .en { display: inline; }
@@ -105,14 +106,20 @@
             <h3><img src="asimov-ac-mark.svg" alt="" width="32" height="32">Asimov AC</h3>
             <p class="what">L’application AC <span class="en" lang="en">The AC app</span></p>
             <a class="button" href="https://pmeig-ac.duckdns.org:18443/downloads/asimov-ac/latest/Asimov-AC.dmg" rel="noopener" aria-label="Télécharger le .dmg · Download : Asimov AC pour Mac Apple silicon"><span>Télécharger le .dmg <span class="en" lang="en"> · Download</span></span></a>
-            <p class="hint">Mac Apple silicon (M1 et suivants) uniquement&nbsp;; non signé&nbsp;: clic droit puis Ouvrir. <span class="en" lang="en">Apple silicon Macs only; unsigned: right-click then Open.</span></p>
+            <p class="hint">Mac Apple silicon (M1 et suivants) uniquement. <span class="en" lang="en">Apple silicon Macs only (M1 and later).</span></p>
+            <p class="hint">Application non signée&nbsp;: macOS peut la dire «&nbsp;endommagée&nbsp;». Glissez-la dans Applications, puis saisissez dans Terminal&nbsp;: <span class="en" lang="en">Unsigned app: macOS may say it “is damaged”. Drag it to Applications, then type in Terminal:</span></p>
+            <p class="hint command"><code>xattr -dr com.apple.quarantine "/Applications/Asimov AC.app"</code></p>
+            <p class="hint">Uniquement pour un fichier téléchargé depuis cette page. <span class="en" lang="en">Only for a file downloaded from this page.</span></p>
           </div>
           <div class="product">
             <h3><img src="positron-ac-mark.svg" alt="" width="32" height="32">Positron AC</h3>
             <p class="what">Répond pour vous depuis cet ordinateur <span class="en" lang="en">Answers for you from this computer</span></p>
             <a class="button" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC.dmg" rel="noopener" aria-label="Télécharger Positron AC pour Mac Apple silicon (M1…) (.dmg)"><span>Mac Apple silicon (M1…)</span></a>
             <a class="button secondary" href="https://pmeig-ac.duckdns.org:18443/downloads/positron-ac/latest/Positron-AC_x64.dmg" rel="noopener" aria-label="Télécharger Positron AC pour Mac Intel (.dmg)"><span>Mac Intel</span></a>
-            <p class="hint">Quel Mac&nbsp;? Menu Pomme, «&nbsp;À propos de ce Mac&nbsp;»&nbsp;: Puce ou Processeur. Non signé&nbsp;: clic droit puis Ouvrir. <span class="en" lang="en">Which Mac? Apple menu, “About This Mac”: Chip or Processor. Unsigned: right-click then Open.</span></p>
+            <p class="hint">Quel Mac&nbsp;? Menu Pomme, «&nbsp;À propos de ce Mac&nbsp;»&nbsp;: Puce ou Processeur. <span class="en" lang="en">Which Mac? Apple menu, “About This Mac”: Chip or Processor.</span></p>
+            <p class="hint">Application non signée&nbsp;: macOS peut la dire «&nbsp;endommagée&nbsp;». Glissez-la dans Applications, puis saisissez dans Terminal&nbsp;: <span class="en" lang="en">Unsigned app: macOS may say it “is damaged”. Drag it to Applications, then type in Terminal:</span></p>
+            <p class="hint command"><code>xattr -dr com.apple.quarantine "/Applications/Positron AC.app"</code></p>
+            <p class="hint">Uniquement pour un fichier téléchargé depuis cette page. <span class="en" lang="en">Only for a file downloaded from this page.</span></p>
           </div>
         </div>
       </section>
