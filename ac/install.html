@@ -60,6 +60,19 @@
       footer { grid-column: 2; }
       .below { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 32px; }
     }
+
+    /* Preview: video and galleries, below the install panels (not a .panel: the script hides those). */
+    .preview { margin-top: 32px; }
+    .preview h3 { margin: 24px 0 8px; font-size: 1.05rem; font-weight: 600; }
+    .preview video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--ac-solid); }
+    .preview details { margin: 8px 0; }
+    .preview summary { min-height: var(--ac-touch); display: flex; align-items: center; cursor: pointer; }
+    .strip { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+    .strip figure { flex: 0 0 85vw; max-width: 28rem; margin: 0; scroll-snap-align: start; }
+    .strip img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--ac-edge); }
+    .strip figcaption { margin-top: 6px; color: var(--ac-dim); font-size: 0.9rem; }
+    .strip figcaption .en { display: block; }
+    @media (min-width: 1024px) { .preview { max-width: 68rem; } }
     @media (forced-colors: active) {
       nav a[aria-current="true"] { border: 3px solid Highlight; }
       button.button { border: 1px solid ButtonText; }
@@ -194,6 +207,47 @@
       </section>
     </div>
   </main>
+
+  <section class="preview" id="preview" aria-labelledby="preview-title">
+    <h2 id="preview-title">Aperçu <span class="en" lang="en">Preview</span></h2>
+    <video controls preload="none" playsinline width="1280" height="720" poster="media/promo-poster.jpg">
+      <source src="media/promo-720p.mp4" type="video/mp4">
+      <a href="media/promo-720p.mp4">Vidéo (MP4, 3 Mo) <span class="en" lang="en">Video (MP4, 3 MB)</span></a>
+    </video>
+    <p class="links">
+      <!-- YouTube: add <a href="..." rel="noopener"><span>YouTube</span></a> here once the video is published. -->
+      <a href="media/promo-720p.mp4"><span>MP4, 3 Mo <span class="en" lang="en"> · MP4, 3 MB</span></span></a>
+    </p>
+    <details>
+      <summary>Texte de la vidéo <span class="en" lang="en">Video text</span></summary>
+      <ol>
+        <li>Votre IA, chez vous. <span class="en" lang="en">Your AI, on your own machine.</span></li>
+        <li>Vos conversations en orbite autour d’AC <span class="en" lang="en">Your conversations, orbiting around AC</span></li>
+        <li>Posez votre question, à la voix ou par écrit <span class="en" lang="en">Ask your question, by voice or by typing</span></li>
+        <li>Votre IA vous rend aussi des fichiers <span class="en" lang="en">Your AI hands you files, too</span></li>
+        <li>La réponse vient de votre ordinateur <span class="en" lang="en">The answer comes from your computer</span></li>
+        <li>Sur votre PC, dites « Asimov » <span class="en" lang="en">On your PC, just say “Asimov”</span></li>
+        <li>Google Play · Microsoft Store · pmeig.github.io/ac/install</li>
+      </ol>
+    </details>
+    <h3>Asimov AC sur PC <span class="en" lang="en">Asimov AC on PC</span></h3>
+    <div class="strip">
+          <figure><img src="media/asimov-01-accueil-planetes-960.webp" srcset="media/asimov-01-accueil-planetes-480.webp 480w, media/asimov-01-accueil-planetes-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Accueil d’Asimov AC : les conversations en planètes"><figcaption>Accueil d’Asimov AC : les conversations en planètes <span class="en" lang="en">Home: conversations as planets</span></figcaption></figure>
+          <figure><img src="media/asimov-02-reponses-fichiers-960.webp" srcset="media/asimov-02-reponses-fichiers-480.webp 480w, media/asimov-02-reponses-fichiers-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Réponse complète et fichiers produits"><figcaption>Réponse complète et fichiers produits <span class="en" lang="en">A complete reply and the files produced</span></figcaption></figure>
+          <figure><img src="media/asimov-03-mot-d-eveil-960.webp" srcset="media/asimov-03-mot-d-eveil-480.webp 480w, media/asimov-03-mot-d-eveil-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Mot d’éveil « Asimov » et dictée"><figcaption>Mot d’éveil « Asimov » et dictée <span class="en" lang="en">Wake word “Asimov” and dictation</span></figcaption></figure>
+          <figure><img src="media/asimov-04-reglages-application-960.webp" srcset="media/asimov-04-reglages-application-480.webp 480w, media/asimov-04-reglages-application-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Réglages de l’application de bureau"><figcaption>Réglages de l’application de bureau <span class="en" lang="en">Desktop app settings</span></figcaption></figure>
+          <figure><img src="media/asimov-06-executeurs-960.webp" srcset="media/asimov-06-executeurs-480.webp 480w, media/asimov-06-executeurs-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Mes exécuteurs, partagés avec des proches"><figcaption>Mes exécuteurs, partagés avec des proches <span class="en" lang="en">My executors, shared with loved ones</span></figcaption></figure>
+    </div>
+    <h3>Positron AC</h3>
+    <div class="strip">
+          <figure><img src="media/positron-01-lier-960.webp" srcset="media/positron-01-lier-480.webp 480w, media/positron-01-lier-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Relier l’ordinateur à son compte"><figcaption>Relier l’ordinateur à son compte <span class="en" lang="en">Link the computer to your account</span></figcaption></figure>
+          <figure><img src="media/positron-02-connecte-outils-960.webp" srcset="media/positron-02-connecte-outils-480.webp 480w, media/positron-02-connecte-outils-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Connecté, avec les outils d’IA"><figcaption>Connecté, avec les outils d’IA <span class="en" lang="en">Connected, with the AI tools</span></figcaption></figure>
+          <figure><img src="media/positron-03-dossiers-invites-960.webp" srcset="media/positron-03-dossiers-invites-480.webp 480w, media/positron-03-dossiers-invites-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Dossiers de travail, pour soi et pour les invités"><figcaption>Dossiers de travail, pour soi et pour les invités <span class="en" lang="en">Work folders, for you and your guests</span></figcaption></figure>
+          <figure><img src="media/positron-04-commandes-autorisees-960.webp" srcset="media/positron-04-commandes-autorisees-480.webp 480w, media/positron-04-commandes-autorisees-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Commandes autorisées sans demander"><figcaption>Commandes autorisées sans demander <span class="en" lang="en">Commands allowed without asking</span></figcaption></figure>
+          <figure><img src="media/positron-05-visite-guidee-960.webp" srcset="media/positron-05-visite-guidee-480.webp 480w, media/positron-05-visite-guidee-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Visite guidée de la fenêtre"><figcaption>Visite guidée de la fenêtre <span class="en" lang="en">Guided tour of the window</span></figcaption></figure>
+          <figure><img src="media/positron-06-theme-clair-960.webp" srcset="media/positron-06-theme-clair-480.webp 480w, media/positron-06-theme-clair-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Thème clair"><figcaption>Thème clair <span class="en" lang="en">Light theme</span></figcaption></figure>
+    </div>
+  </section>
 
   <div class="below">
     <footer><a href="https://pmeig-ac.duckdns.org:18443/downloads/" rel="noopener"><span>Toutes les versions <span class="en" lang="en"> · All versions</span></span></a></footer>
