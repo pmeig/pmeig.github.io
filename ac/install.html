@@ -70,6 +70,7 @@
     .strip { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
     .strip figure { flex: 0 0 85vw; max-width: 28rem; margin: 0; scroll-snap-align: start; }
     .strip img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--ac-edge); }
+    .strip figure.phone { flex-basis: 55vw; max-width: 14rem; }
     .strip figcaption { margin-top: 6px; color: var(--ac-dim); font-size: 0.9rem; }
     .strip figcaption .en { display: block; }
     @media (min-width: 1024px) { .preview { max-width: 68rem; } }
@@ -212,29 +213,38 @@
     <h2 id="preview-title">Aperçu <span class="en" lang="en">Preview</span></h2>
     <video controls preload="none" playsinline width="1280" height="720" poster="media/promo-poster.jpg">
       <source src="media/promo-720p.mp4" type="video/mp4">
-      <a href="media/promo-720p.mp4">Vidéo (MP4, 3 Mo) <span class="en" lang="en">Video (MP4, 3 MB)</span></a>
+      <a href="media/promo-720p.mp4">Vidéo (MP4, 0,5 Mo) <span class="en" lang="en">Video (MP4, 0.5 MB)</span></a>
     </video>
     <p class="links">
       <!-- YouTube: add <a href="..." rel="noopener"><span>YouTube</span></a> here once the video is published. -->
-      <a href="media/promo-720p.mp4"><span>MP4, 3 Mo <span class="en" lang="en"> · MP4, 3 MB</span></span></a>
+      <a href="media/promo-720p.mp4"><span>MP4, 0,5 Mo <span class="en" lang="en"> · MP4, 0.5 MB</span></span></a>
     </p>
     <details>
       <summary>Texte de la vidéo <span class="en" lang="en">Video text</span></summary>
       <ol>
         <li>Votre IA, chez vous. <span class="en" lang="en">Your AI, on your own machine.</span></li>
         <li>Vos conversations en orbite autour d’AC <span class="en" lang="en">Your conversations, orbiting around AC</span></li>
-        <li>Posez votre question, à la voix ou par écrit <span class="en" lang="en">Ask your question, by voice or by typing</span></li>
+        <li>Posez votre question, la réponse arrive <span class="en" lang="en">Ask your question, the answer arrives</span></li>
         <li>Votre IA vous rend aussi des fichiers <span class="en" lang="en">Your AI hands you files, too</span></li>
         <li>La réponse vient de votre ordinateur <span class="en" lang="en">The answer comes from your computer</span></li>
-        <li>Sur votre PC, dites « Asimov » <span class="en" lang="en">On your PC, just say “Asimov”</span></li>
         <li>Google Play · Microsoft Store · pmeig.github.io/ac/install</li>
       </ol>
     </details>
+    <h3>Asimov AC sur téléphone <span class="en" lang="en">Asimov AC on a phone</span></h3>
+    <div class="strip">
+          <figure class="phone"><img src="media/phone-01-accueil-planetes-720.webp" srcset="media/phone-01-accueil-planetes-360.webp 360w, media/phone-01-accueil-planetes-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="Vos conversations en planètes"><figcaption>Vos conversations en planètes <span class="en" lang="en">Your conversations as planets</span></figcaption></figure>
+          <figure class="phone"><img src="media/phone-02-reponse-article-720.webp" srcset="media/phone-02-reponse-article-360.webp 360w, media/phone-02-reponse-article-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="Une réponse complète"><figcaption>Une réponse complète <span class="en" lang="en">A complete reply</span></figcaption></figure>
+          <figure class="phone"><img src="media/phone-02b-fichiers-produits-720.webp" srcset="media/phone-02b-fichiers-produits-360.webp 360w, media/phone-02b-fichiers-produits-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="Les fichiers produits par l’IA"><figcaption>Les fichiers produits par l’IA <span class="en" lang="en">The files your AI produced</span></figcaption></figure>
+          <figure class="phone"><img src="media/phone-03-visionneuse-720.webp" srcset="media/phone-03-visionneuse-360.webp 360w, media/phone-03-visionneuse-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="Un fichier ouvert dans AC"><figcaption>Un fichier ouvert dans AC <span class="en" lang="en">A file opened in AC</span></figcaption></figure>
+          <figure class="phone"><img src="media/phone-05-plateau-pieces-jointes-720.webp" srcset="media/phone-05-plateau-pieces-jointes-360.webp 360w, media/phone-05-plateau-pieces-jointes-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="Joindre photos, fichiers, dossiers"><figcaption>Joindre photos, fichiers, dossiers <span class="en" lang="en">Attach photos, files, folders</span></figcaption></figure>
+          <figure class="phone"><img src="media/phone-06-executeurs-720.webp" srcset="media/phone-06-executeurs-360.webp 360w, media/phone-06-executeurs-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="Mes exécuteurs"><figcaption>Mes exécuteurs <span class="en" lang="en">My executors</span></figcaption></figure>
+          <figure class="phone"><img src="media/phone-07-recherche-720.webp" srcset="media/phone-07-recherche-360.webp 360w, media/phone-07-recherche-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="La recherche"><figcaption>La recherche <span class="en" lang="en">Search</span></figcaption></figure>
+          <figure class="phone"><img src="media/phone-08-choix-univers-720.webp" srcset="media/phone-08-choix-univers-360.webp 360w, media/phone-08-choix-univers-720.webp 720w" sizes="(min-width: 1024px) 14rem, 55vw" width="720" height="1280" loading="lazy" alt="Un univers par conversation"><figcaption>Un univers par conversation <span class="en" lang="en">A universe for every conversation</span></figcaption></figure>
+    </div>
     <h3>Asimov AC sur PC <span class="en" lang="en">Asimov AC on PC</span></h3>
     <div class="strip">
           <figure><img src="media/asimov-01-accueil-planetes-960.webp" srcset="media/asimov-01-accueil-planetes-480.webp 480w, media/asimov-01-accueil-planetes-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Accueil d’Asimov AC : les conversations en planètes"><figcaption>Accueil d’Asimov AC : les conversations en planètes <span class="en" lang="en">Home: conversations as planets</span></figcaption></figure>
           <figure><img src="media/asimov-02-reponses-fichiers-960.webp" srcset="media/asimov-02-reponses-fichiers-480.webp 480w, media/asimov-02-reponses-fichiers-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Réponse complète et fichiers produits"><figcaption>Réponse complète et fichiers produits <span class="en" lang="en">A complete reply and the files produced</span></figcaption></figure>
-          <figure><img src="media/asimov-03-mot-d-eveil-960.webp" srcset="media/asimov-03-mot-d-eveil-480.webp 480w, media/asimov-03-mot-d-eveil-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Mot d’éveil « Asimov » et dictée"><figcaption>Mot d’éveil « Asimov » et dictée <span class="en" lang="en">Wake word “Asimov” and dictation</span></figcaption></figure>
           <figure><img src="media/asimov-04-reglages-application-960.webp" srcset="media/asimov-04-reglages-application-480.webp 480w, media/asimov-04-reglages-application-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Réglages de l’application de bureau"><figcaption>Réglages de l’application de bureau <span class="en" lang="en">Desktop app settings</span></figcaption></figure>
           <figure><img src="media/asimov-06-executeurs-960.webp" srcset="media/asimov-06-executeurs-480.webp 480w, media/asimov-06-executeurs-960.webp 960w" sizes="(min-width: 1024px) 28rem, 85vw" width="960" height="540" loading="lazy" alt="Mes exécuteurs, partagés avec des proches"><figcaption>Mes exécuteurs, partagés avec des proches <span class="en" lang="en">My executors, shared with loved ones</span></figcaption></figure>
     </div>
