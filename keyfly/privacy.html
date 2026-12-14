@@ -46,9 +46,16 @@
   <p>Éditeur et responsable des données&nbsp;: pmeig, à titre personnel. Contact pour toute question sur vos données&nbsp;: <a href="mailto:pierrick.workplace@gmail.com?subject=Keyfly%20-%20confidentialit%C3%A9">pierrick.workplace@gmail.com</a>.</p>
 
   <h2>Données enregistrées sur votre PC</h2>
-  <p>Keyfly enregistre localement vos entrées (mots-clés, noms, chemins, adresses, arguments, dossiers de démarrage, délais), l’épinglage, le nombre et la date des lancements, vos réglages, vos images personnalisées et un cache d’aperçus.</p>
+  <p>Keyfly enregistre localement vos entrées (mots-clés, noms, chemins, adresses, arguments, dossiers de démarrage, délais), l’épinglage, le nombre et la date des lancements, vos réglages, vos images personnalisées et un cache d’aperçus. Ces données sont enregistrées par défaut dans le dossier <code>Documents\keyFly</code> de votre compte Windows, ou dans le dossier que vous choisissez dans les réglages. Si vous choisissez un dossier synchronisé (OneDrive, Dropbox, etc.), le service de synchronisation reçoit ces données.</p>
+  <p>Vous pouvez exporter vos entrées, les images que vous avez choisies et vos réglages dans un fichier <code>.keyfly</code>, enregistré à l’endroit que vous indiquez. Ce fichier contient vos chemins, adresses et arguments&nbsp;: ne le partagez qu’en connaissance de cause. Les captures de fenêtres n’y figurent pas.</p>
   <p>Il tient aussi des journaux techniques sur votre PC (7 fichiers quotidiens au plus par composant). Ils ne contiennent ni les mots-clés, ni les noms, ni les chemins, ni les adresses, ni les arguments de vos entrées, ni vos recherches.</p>
-  <p>Après le lancement d’un programme, Keyfly peut capturer l’image de sa fenêtre pour s’en servir d’aperçu. Cette image reste sur votre PC et n’est jamais envoyée. Si vous désactivez les aperçus dans les réglages, aucune capture n’est faite&nbsp;; vider le cache d’aperçus supprime les captures enregistrées.</p>
+
+  <h2>Ce que Keyfly lit sur votre PC</h2>
+  <p>Pour fonctionner, Keyfly lit sur votre PC la liste des applications du menu Démarrer et du Microsoft Store (pour vous les proposer comme cibles), les icônes et les miniatures de vos cibles, les bannières et les logos des applications, y compris ceux de la bibliothèque Steam enregistrée sur votre PC, ainsi que les fenêtres ouvertes et le programme auquel chacune appartient (pour retrouver la fenêtre à capturer). Keyfly n’envoie pas ces informations.</p>
+
+  <h2>Captures de fenêtres</h2>
+  <p>Après le lancement d’un programme ou d’une application du Microsoft Store, Keyfly peut capturer l’image de sa fenêtre pour s’en servir d’aperçu. Seule cette fenêtre est capturée, pas le reste de l’écran. Un petit volet vous propose les images&nbsp;: vous en gardez une ou aucune&nbsp;; sans réponse au bout de 20 secondes, l’image recommandée est gardée. Vous pouvez refaire la capture depuis la fiche de l’entrée&nbsp;; Keyfly ouvre alors le programme s’il n’a pas de fenêtre.</p>
+  <p>Une capture montre ce que la fenêtre affichait à ce moment-là, ce qui peut inclure des informations personnelles. Elle est enregistrée dans votre dossier de données et Keyfly ne l’envoie jamais. Si vous désactivez les aperçus dans les réglages, aucune nouvelle capture n’est faite&nbsp;; vider le cache d’aperçus supprime les captures enregistrées.</p>
 
   <h2>Accès au réseau</h2>
   <p>Les aperçus sont activés par défaut. Quand l’aperçu d’un site web que vous avez enregistré manque, Keyfly contacte ce site pour récupérer son image d’aperçu&nbsp;; si cette image est hébergée sur un autre serveur, ce serveur est contacté aussi. Keyfly n’envoie pas de cookies. Comme pour toute connexion, ces serveurs reçoivent votre adresse IP. Vous pouvez désactiver les aperçus dans les réglages.</p>
@@ -61,10 +68,10 @@
   <p>Les programmes, fichiers et sites lancés depuis Keyfly ont leurs propres règles de confidentialité. L’interface est affichée par le runtime Microsoft Edge WebView2, qui relève de la <a href="https://privacy.microsoft.com/privacystatement">déclaration de confidentialité de Microsoft</a>.</p>
 
   <h2>Mots de passe (fonction future)</h2>
-  <p>Keyfly ne propose pas aujourd’hui de coffre de mots de passe. Cette fonction est prévue dans une version future. Ce coffre sera entièrement local, sans aucune gestion en ligne&nbsp;: ni cloud, ni synchronisation, ni serveur, ni compte.Si elle est diffusée, cette page sera mise à jour avant sa diffusion pour indiquer ce qui est enregistré, où, et comment c’est protégé.</p>
+  <p>Keyfly ne propose pas aujourd’hui de coffre de mots de passe. Cette fonction est prévue dans une version future. Ce coffre sera entièrement local, sans aucune gestion en ligne&nbsp;: ni cloud, ni synchronisation, ni serveur, ni compte. Si elle est diffusée, cette page sera mise à jour avant sa diffusion pour indiquer ce qui est enregistré, où, et comment c’est protégé.</p>
 
   <h2>Vos choix</h2>
-  <p>Vous pouvez modifier ou supprimer chaque entrée, vider le cache d’aperçus et désinstaller l’application, ce qui supprime ses données.</p>
+  <p>Vous pouvez modifier ou supprimer chaque entrée, vider le cache d’aperçus et désinstaller l’application. La désinstallation ne supprime pas le dossier de données (<code>Documents\keyFly</code> ou le dossier que vous avez choisi) ni les fichiers exportés&nbsp;: pour tout effacer, supprimez-les vous-même.</p>
 
   <h2>Modifications</h2>
   <p>Si cette politique change, la nouvelle version est publiée à cette adresse avec sa date.</p>
@@ -79,9 +86,16 @@
   <p>Publisher and data controller: pmeig, as an individual. Contact for any question about your data: <a href="mailto:pierrick.workplace@gmail.com?subject=Keyfly%20-%20privacy">pierrick.workplace@gmail.com</a>.</p>
 
   <h2>Data stored on your PC</h2>
-  <p>Keyfly stores your entries locally (keywords, names, paths, addresses, arguments, start-in folders, delays), pinning, launch counts and dates, your settings, your custom images and a preview cache.</p>
+  <p>Keyfly stores your entries locally (keywords, names, paths, addresses, arguments, start-in folders, delays), pinning, launch counts and dates, your settings, your custom images and a preview cache. By default this data is stored in the <code>Documents\keyFly</code> folder of your Windows account, or in the folder you choose in Settings. If you choose a synced folder (OneDrive, Dropbox and so on), the sync service receives this data.</p>
+  <p>You can export your entries, the images you chose and your settings to a <code>.keyfly</code> file, saved where you choose. This file contains your paths, addresses and arguments, so share it with care. Window captures are not included.</p>
   <p>It also keeps technical logs on your PC (at most 7 daily files per component). They contain none of the keywords, names, paths, addresses or arguments of your entries, and none of your searches.</p>
-  <p>After launching a program, Keyfly may capture an image of its window to use as its preview. The image stays on your PC and is never sent. If you turn previews off in Settings, no capture is made; clearing the preview cache deletes the stored captures.</p>
+
+  <h2>What Keyfly reads on your PC</h2>
+  <p>To work, Keyfly reads on your PC the list of Start menu and Microsoft Store applications (to offer them as targets), the icons and thumbnails of your targets, application banners and logos, including those of the Steam library stored on your PC, and the open windows along with the program each one belongs to (to find the window to capture). Keyfly does not send this information.</p>
+
+  <h2>Window captures</h2>
+  <p>After launching a program or a Microsoft Store application, Keyfly may capture an image of its window to use as its preview. Only that window is captured, not the rest of the screen. A small panel offers the pictures: you keep one or none; with no answer after 20 seconds, the recommended picture is kept. You can retake the picture from the entry’s edit view; Keyfly then opens the program if it has no window.</p>
+  <p>A capture shows what the window displayed at that moment, which may include personal information. It is saved in your data folder and Keyfly never sends it. If you turn previews off in Settings, no new capture is made; clearing the preview cache deletes the stored captures.</p>
 
   <h2>Network access</h2>
   <p>Previews are on by default. When the preview of a website you registered is missing, Keyfly contacts that website to retrieve its preview image; if the image is hosted on another server, that server is contacted too. Keyfly sends no cookies. As with any connection, these servers receive your IP address. You can turn previews off in Settings.</p>
@@ -94,10 +108,10 @@
   <p>Programs, files and websites launched from Keyfly have their own privacy practices. The interface is displayed by the Microsoft Edge WebView2 Runtime, which is covered by <a href="https://privacy.microsoft.com/privacystatement">Microsoft’s privacy statement</a>.</p>
 
   <h2>Passwords (future feature)</h2>
-  <p>Keyfly does not offer a password vault today. This feature is planned for a future version. The vault will be fully local, with no online management: no cloud, no sync, no server, no account.If it is released, this page will be updated before its release to say what is stored, where, and how it is protected.</p>
+  <p>Keyfly does not offer a password vault today. This feature is planned for a future version. The vault will be fully local, with no online management: no cloud, no sync, no server, no account. If it is released, this page will be updated before its release to say what is stored, where, and how it is protected.</p>
 
   <h2>Your choices</h2>
-  <p>You can edit or delete any entry, clear the preview cache, and uninstall the app, which removes its data.</p>
+  <p>You can edit or delete any entry, clear the preview cache, and uninstall the app. Uninstalling does not delete the data folder (<code>Documents\keyFly</code> or the folder you chose) or the files you exported: to erase everything, delete them yourself.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, the new version is published at this address with its date.</p>
