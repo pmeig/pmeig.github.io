@@ -47,11 +47,11 @@
 
   <h2>Données enregistrées sur votre PC</h2>
   <p>Keyfly enregistre localement vos entrées (mots-clés, noms, chemins, adresses, arguments, dossiers de démarrage, délais), l’épinglage, le nombre et la date des lancements, vos réglages, vos images personnalisées et un cache d’aperçus. Ces données sont enregistrées par défaut dans le dossier <code>Documents\keyFly</code> de votre compte Windows, ou dans le dossier que vous choisissez dans les réglages. Si vous choisissez un dossier synchronisé (OneDrive, Dropbox, etc.), le service de synchronisation reçoit ces données.</p>
-  <p>Vous pouvez exporter vos entrées, les images que vous avez choisies et vos réglages dans un fichier <code>.keyfly</code>, enregistré à l’endroit que vous indiquez. Ce fichier contient vos chemins, adresses et arguments&nbsp;: ne le partagez qu’en connaissance de cause. Les captures de fenêtres n’y figurent pas.</p>
-  <p>Il tient aussi des journaux techniques sur votre PC (7 fichiers quotidiens au plus par composant). Ils ne contiennent ni les mots-clés, ni les noms, ni les chemins, ni les adresses, ni les arguments de vos entrées, ni vos recherches.</p>
+  <p>Vous pouvez exporter vos entrées, les images que vous avez choisies et vos réglages dans un fichier <code>.keyfly</code>, enregistré à l’endroit que vous indiquez. Ce fichier contient vos chemins, adresses et arguments&nbsp;: ne le partagez qu’en connaissance de cause. Les captures de fenêtres et le coffre de mots de passe n’y figurent pas.</p>
+  <p>Il tient aussi des journaux techniques sur votre PC (7 fichiers quotidiens au plus par composant). Ils ne contiennent ni les mots-clés, ni les noms, ni les chemins, ni les adresses, ni les arguments de vos entrées, ni vos recherches. Ils ne contiennent rien non plus du contenu du coffre de mots de passe (mots de passe, noms, identifiants, adresses, notes).</p>
 
   <h2>Ce que Keyfly lit sur votre PC</h2>
-  <p>Pour fonctionner, Keyfly lit sur votre PC la liste des applications du menu Démarrer et du Microsoft Store (pour vous les proposer comme cibles), les icônes et les miniatures de vos cibles, les bannières et les logos des applications, y compris ceux de la bibliothèque Steam enregistrée sur votre PC, ainsi que les fenêtres ouvertes et le programme auquel chacune appartient (pour retrouver la fenêtre à capturer). Keyfly n’envoie pas ces informations.</p>
+  <p>Pour fonctionner, Keyfly lit sur votre PC la liste des applications du menu Démarrer et du Microsoft Store (pour vous les proposer comme cibles), les icônes et les miniatures de vos cibles, les bannières et les logos des applications, y compris ceux de la bibliothèque Steam enregistrée sur votre PC, ainsi que les fenêtres ouvertes et le programme auquel chacune appartient (pour retrouver la fenêtre à capturer). Pour la saisie automatique du coffre, il retient aussi la fenêtre qui était active au moment où vous l’appelez, et en lit le titre et le programme pour taper au bon endroit. Keyfly n’envoie pas ces informations.</p>
 
   <h2>Captures de fenêtres</h2>
   <p>Après le lancement d’un programme ou d’une application du Microsoft Store, Keyfly peut capturer l’image de sa fenêtre pour s’en servir d’aperçu. Seule cette fenêtre est capturée, pas le reste de l’écran. Un petit volet vous propose les images&nbsp;: vous en gardez une ou aucune&nbsp;; sans réponse au bout de 20 secondes, l’image recommandée est gardée. Vous pouvez refaire la capture depuis la fiche de l’entrée&nbsp;; Keyfly ouvre alors le programme s’il n’a pas de fenêtre.</p>
@@ -59,6 +59,7 @@
 
   <h2>Accès au réseau</h2>
   <p>Les aperçus sont activés par défaut. Quand l’aperçu d’un site web que vous avez enregistré manque, Keyfly contacte ce site pour récupérer son image d’aperçu&nbsp;; si cette image est hébergée sur un autre serveur, ce serveur est contacté aussi. Keyfly n’envoie pas de cookies. Comme pour toute connexion, ces serveurs reçoivent votre adresse IP. Vous pouvez désactiver les aperçus dans les réglages.</p>
+  <p>Coffre de mots de passe&nbsp;: quand vous enregistrez une fiche qui a une adresse web, Keyfly peut télécharger l’icône de ce site, auprès du site lui-même et sans service tiers. Il demande la page d’accueil puis l’icône, sans envoyer le reste de l’adresse, ni identifiant, ni mot de passe, ni cookie. Le site reçoit votre adresse IP. Cette fonction est activée par défaut&nbsp;; le réglage «&nbsp;Télécharger l’icône des sites&nbsp;», distinct de celui des aperçus, la désactive et permet de supprimer les icônes déjà téléchargées (au prochain déverrouillage si le coffre est verrouillé).</p>
   <p>Installé depuis le Microsoft Store, Keyfly vérifie auprès du Store si une version plus récente existe, environ 2 minutes après son démarrage puis toutes les 6 heures. Quand Windows l’autorise, il la télécharge par le service du Microsoft Store, puis l’installe et redémarre lorsque sa fenêtre est masquée.</p>
 
   <h2>Ce que Keyfly ne fait pas</h2>
@@ -67,11 +68,24 @@
   <h2>Ce que vous ouvrez</h2>
   <p>Les programmes, fichiers et sites lancés depuis Keyfly ont leurs propres règles de confidentialité. L’interface est affichée par le runtime Microsoft Edge WebView2, qui relève de la <a href="https://privacy.microsoft.com/privacystatement">déclaration de confidentialité de Microsoft</a>.</p>
 
-  <h2>Mots de passe (fonction future)</h2>
-  <p>Keyfly ne propose pas aujourd’hui de coffre de mots de passe. Cette fonction est prévue dans une version future. Ce coffre sera entièrement local, sans aucune gestion en ligne&nbsp;: ni cloud, ni synchronisation, ni serveur, ni compte. Si elle est diffusée, cette page sera mise à jour avant sa diffusion pour indiquer ce qui est enregistré, où, et comment c’est protégé.</p>
+  <h2>Coffre de mots de passe</h2>
+  <p>Selon sa version, Keyfly propose un coffre de mots de passe. Il est facultatif&nbsp;: rien n’y est enregistré tant que vous n’en créez pas un. Il est entièrement local&nbsp;: ni compte, ni serveur, ni cloud, ni synchronisation assurée par Keyfly. L’éditeur ne reçoit ni le coffre, ni votre mot de passe principal, ni vos clés, et ne peut rien récupérer pour vous.</p>
+  <ul>
+    <li><strong>Ce qu’il contient.</strong> Les noms, identifiants, mots de passe et anciens mots de passe, adresses, notes, étiquettes, groupes et images de vos fiches, leur lien éventuel avec un mot-clé du lanceur, leur nombre et leur date d’utilisation, et les champs supplémentaires repris d’un fichier KeePass importé.</li>
+    <li><strong>Où.</strong> Dans le fichier chiffré <code>coffre.kfvault</code> de votre dossier de données (chiffrement XChaCha20-Poly1305, clés dérivées avec Argon2id). La version précédente est gardée à côté, chiffrée elle aussi (<code>coffre.kfvault.bak</code>). Dans un dossier synchronisé, le service de synchronisation reçoit ces fichiers chiffrés.</li>
+    <li><strong>Hors du fichier chiffré.</strong> Keyfly garde en clair sur votre PC les réglages du coffre, le nombre et la date des essais de mot de passe ratés, le nombre et la taille des icônes téléchargées et, pour chaque entrée du lanceur liée à des fiches, leur nombre&nbsp;: aucun nom, identifiant ni mot de passe.</li>
+    <li><strong>Qui peut l’ouvrir.</strong> Il faut votre mot de passe principal, qui n’est jamais enregistré, et la clé de ce PC, conservée dans le Gestionnaire d’identification de Windows. Sur un autre PC, ou après une réinstallation de Windows, il faut le mot de passe principal et la clé de secours. Un PC ainsi reconnu le reste, même si vous changez de clé de secours. Sans le mot de passe principal, personne ne peut ouvrir le coffre.</li>
+    <li><strong>Carte de secours.</strong> Vous pouvez copier la clé de secours, l’afficher en QR code ou l’enregistrer en PDF. Le PDF et le QR code contiennent la clé en clair&nbsp;: conservez-les à l’abri, ailleurs que sur ce PC. L’application qui scanne le QR code reçoit la clé et suit ses propres règles.</li>
+    <li><strong>Verrouillage.</strong> Le coffre se verrouille après 5 minutes d’inactivité (durée réglable), au verrouillage de la session Windows et à la mise en veille (réglable), et quand vous quittez Keyfly.</li>
+    <li><strong>Presse-papiers.</strong> Une valeur copiée depuis le coffre passe par le presse-papiers de Windows, sans entrer dans son historique ni dans son presse-papiers cloud. Keyfly l’efface après 30 secondes (durée réglable), au verrouillage et à la fermeture, si elle s’y trouve encore. D’autres logiciels, par exemple un gestionnaire de presse-papiers tiers, peuvent la lire entre-temps.</li>
+    <li><strong>Saisie automatique.</strong> Uniquement à votre demande, Keyfly tape l’identifiant et le mot de passe dans la fenêtre qui était active, sans passer par le presse-papiers.</li>
+    <li><strong>Import.</strong> Vous pouvez importer un fichier CSV, KeePass (<code>.kdbx</code>) ou Keyfly (<code>.kfx</code>). Il est lu sur votre PC et n’est pas modifié. Un fichier CSV contient vos mots de passe en clair&nbsp;: Keyfly propose de le mettre à la corbeille, que vous devez ensuite vider.</li>
+    <li><strong>Export.</strong> Un export (<code>.kfx</code> ou <code>.kdbx</code>) est toujours chiffré avec un mot de passe d’export que vous choisissez. Ce mot de passe suffit à l’ouvrir, sans la clé de ce PC ni la clé de secours.</li>
+  </ul>
 
   <h2>Vos choix</h2>
   <p>Vous pouvez modifier ou supprimer chaque entrée, vider le cache d’aperçus et désinstaller l’application. La désinstallation ne supprime pas le dossier de données (<code>Documents\keyFly</code> ou le dossier que vous avez choisi) ni les fichiers exportés&nbsp;: pour tout effacer, supprimez-les vous-même.</p>
+  <p>Vous pouvez modifier ou supprimer chaque fiche du coffre et effacer l’historique de ses mots de passe. La désinstallation ne supprime ni le coffre ni la clé de ce PC. Pour effacer le coffre, supprimez dans le dossier de données <code>coffre.kfvault</code>, <code>coffre.kfvault.bak</code> et les éventuels fichiers <code>coffre-replaced-…</code>, ainsi que vos exports et cartes de secours. Supprimez aussi, dans le Gestionnaire d’identification de Windows, les informations d’identification génériques dont le nom commence par <code>Keyfly:vault:</code>.</p>
 
   <h2>Modifications</h2>
   <p>Si cette politique change, la nouvelle version est publiée à cette adresse avec sa date.</p>
@@ -87,11 +101,11 @@
 
   <h2>Data stored on your PC</h2>
   <p>Keyfly stores your entries locally (keywords, names, paths, addresses, arguments, start-in folders, delays), pinning, launch counts and dates, your settings, your custom images and a preview cache. By default this data is stored in the <code>Documents\keyFly</code> folder of your Windows account, or in the folder you choose in Settings. If you choose a synced folder (OneDrive, Dropbox and so on), the sync service receives this data.</p>
-  <p>You can export your entries, the images you chose and your settings to a <code>.keyfly</code> file, saved where you choose. This file contains your paths, addresses and arguments, so share it with care. Window captures are not included.</p>
-  <p>It also keeps technical logs on your PC (at most 7 daily files per component). They contain none of the keywords, names, paths, addresses or arguments of your entries, and none of your searches.</p>
+  <p>You can export your entries, the images you chose and your settings to a <code>.keyfly</code> file, saved where you choose. This file contains your paths, addresses and arguments, so share it with care. Window captures and the password vault are not included.</p>
+  <p>It also keeps technical logs on your PC (at most 7 daily files per component). They contain none of the keywords, names, paths, addresses or arguments of your entries, and none of your searches. Nor do they contain anything from the password vault (passwords, names, user names, addresses, notes).</p>
 
   <h2>What Keyfly reads on your PC</h2>
-  <p>To work, Keyfly reads on your PC the list of Start menu and Microsoft Store applications (to offer them as targets), the icons and thumbnails of your targets, application banners and logos, including those of the Steam library stored on your PC, and the open windows along with the program each one belongs to (to find the window to capture). Keyfly does not send this information.</p>
+  <p>To work, Keyfly reads on your PC the list of Start menu and Microsoft Store applications (to offer them as targets), the icons and thumbnails of your targets, application banners and logos, including those of the Steam library stored on your PC, and the open windows along with the program each one belongs to (to find the window to capture). For the vault’s auto-type, it also remembers the window that was active when you called it up, and reads its title and program to type in the right place. Keyfly does not send this information.</p>
 
   <h2>Window captures</h2>
   <p>After launching a program or a Microsoft Store application, Keyfly may capture an image of its window to use as its preview. Only that window is captured, not the rest of the screen. A small panel offers the pictures: you keep one or none; with no answer after 20 seconds, the recommended picture is kept. You can retake the picture from the entry’s edit view; Keyfly then opens the program if it has no window.</p>
@@ -99,6 +113,7 @@
 
   <h2>Network access</h2>
   <p>Previews are on by default. When the preview of a website you registered is missing, Keyfly contacts that website to retrieve its preview image; if the image is hosted on another server, that server is contacted too. Keyfly sends no cookies. As with any connection, these servers receive your IP address. You can turn previews off in Settings.</p>
+  <p>Password vault: when you save an item that has a web address, Keyfly may download that site’s icon, from the site itself and with no third-party service. It asks for the home page and then the icon, without sending the rest of the address, any user name, password or cookie. The site receives your IP address. This is on by default; the “Download site icons” setting, separate from the previews setting, turns it off and lets you delete the icons already downloaded (at the next unlock if the vault is locked).</p>
   <p>When installed from the Microsoft Store, Keyfly asks the Store whether a newer version exists, about 2 minutes after it starts and then every 6 hours. When Windows allows it, it downloads that version through Microsoft’s Store service, then installs it and restarts while its window is hidden.</p>
 
   <h2>What Keyfly does not do</h2>
@@ -107,11 +122,24 @@
   <h2>What you open</h2>
   <p>Programs, files and websites launched from Keyfly have their own privacy practices. The interface is displayed by the Microsoft Edge WebView2 Runtime, which is covered by <a href="https://privacy.microsoft.com/privacystatement">Microsoft’s privacy statement</a>.</p>
 
-  <h2>Passwords (future feature)</h2>
-  <p>Keyfly does not offer a password vault today. This feature is planned for a future version. The vault will be fully local, with no online management: no cloud, no sync, no server, no account. If it is released, this page will be updated before its release to say what is stored, where, and how it is protected.</p>
+  <h2>Password vault</h2>
+  <p>Depending on its version, Keyfly offers a password vault. It is optional: nothing is stored in it until you create one. It is fully local: no account, no server, no cloud, no syncing by Keyfly. The publisher receives neither the vault, your master password nor your keys, and cannot recover anything for you.</p>
+  <ul>
+    <li><strong>What it holds.</strong> The names, user names, passwords and old passwords, addresses, notes, tags, groups and pictures of your items, their link to a launcher keyword if any, how often and when they were last used, and the extra fields carried over from an imported KeePass file.</li>
+    <li><strong>Where.</strong> In the encrypted file <code>coffre.kfvault</code> in your data folder (XChaCha20-Poly1305 encryption, keys derived with Argon2id). The previous version is kept beside it, also encrypted (<code>coffre.kfvault.bak</code>). In a synced folder, the sync service receives these encrypted files.</li>
+    <li><strong>Outside the encrypted file.</strong> Keyfly keeps unencrypted on your PC the vault settings, the number and time of failed password attempts, the number and size of downloaded icons and, for each launcher entry linked to items, how many there are: no name, user name or password.</li>
+    <li><strong>Who can open it.</strong> It takes your master password, which is never stored, and this PC’s key, kept in Windows Credential Manager. On another PC, or after reinstalling Windows, it takes the master password and the recovery key. A PC recognized this way stays recognized, even if you change the recovery key. Without the master password, nobody can open the vault.</li>
+    <li><strong>Recovery card.</strong> You can copy the recovery key, show it as a QR code or save it as a PDF. The PDF and the QR code contain the key in clear: keep them safe, away from this PC. The app that scans the QR code receives the key and follows its own rules.</li>
+    <li><strong>Locking.</strong> The vault locks after 5 minutes of inactivity (adjustable), when your Windows session locks or the PC goes to sleep (adjustable), and when you quit Keyfly.</li>
+    <li><strong>Clipboard.</strong> A value copied from the vault goes through the Windows clipboard, without entering its history or its cloud clipboard. Keyfly clears it after 30 seconds (adjustable), on lock and on quit, if it is still there. Other software, such as a third-party clipboard manager, can read it in the meantime.</li>
+    <li><strong>Auto-type.</strong> Only when you ask, Keyfly types the user name and password into the window that was active, without using the clipboard.</li>
+    <li><strong>Import.</strong> You can import a CSV, KeePass (<code>.kdbx</code>) or Keyfly (<code>.kfx</code>) file. It is read on your PC and not modified. A CSV file holds your passwords in clear: Keyfly offers to move it to the Recycle Bin, which you then need to empty.</li>
+    <li><strong>Export.</strong> An export (<code>.kfx</code> or <code>.kdbx</code>) is always encrypted with an export password you choose. That password alone opens it, without this PC’s key or the recovery key.</li>
+  </ul>
 
   <h2>Your choices</h2>
   <p>You can edit or delete any entry, clear the preview cache, and uninstall the app. Uninstalling does not delete the data folder (<code>Documents\keyFly</code> or the folder you chose) or the files you exported: to erase everything, delete them yourself.</p>
+  <p>You can edit or delete any vault item and clear its password history. Uninstalling removes neither the vault nor this PC’s key. To erase the vault, delete <code>coffre.kfvault</code>, <code>coffre.kfvault.bak</code> and any <code>coffre-replaced-…</code> files in the data folder, along with your exports and recovery cards. Also delete, in Windows Credential Manager, the generic credentials whose name starts with <code>Keyfly:vault:</code>.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, the new version is published at this address with its date.</p>
