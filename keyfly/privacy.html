@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyfly – Confidentialité / Privacy</title>
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a1c">
+  <style>
+    :root { color-scheme: dark; --bg: #090a1c; --text: #f2f2ff; --violet: #a77bff; --lilac: #dcd8ff; --glass: rgba(255, 255, 255, 0.07); --edge: rgba(255, 255, 255, 0.2); --solid: #0e0f2e; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+    body { position: relative; max-width: 46rem; margin: 0 auto; min-height: 100vh; padding: 16px 16px 48px; color: var(--text); font: 400 16px/1.6 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 280px; z-index: -1; pointer-events: none; background: radial-gradient(80% 100% at 50% 0, rgba(167, 123, 255, 0.22), transparent); }
+    header { display: flex; align-items: center; min-height: 56px; margin: 0 0 8px; font-weight: 600; font-size: 20px; letter-spacing: 0.08em; }
+    h1 { margin: 24px 0 8px; font-size: 1.6rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+    h2 { margin: 1.8rem 0 0.4rem; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+    p, li { max-width: 68ch; }
+    ul { padding-left: 1.4rem; }
+    li { margin: 0.25rem 0; }
+    strong { font-weight: 600; }
+    a { color: var(--lilac); text-underline-offset: 3px; }
+    a:hover { color: #fff; }
+    :focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 4px; }
+    code { padding: 1px 6px; border-radius: 6px; background: var(--glass); font-size: 0.92em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+    nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid var(--edge); border-radius: 26px; background: var(--solid); color: var(--text); text-decoration: none; font-weight: 500; }
+    nav a:hover { border-color: var(--violet); }
+    main section { margin-top: 24px; padding: 8px 20px 20px; border: 1px solid var(--edge); border-radius: 20px; background: var(--glass); }
+    @media (min-width: 768px) { body { padding: 24px 24px 64px; } main section { padding: 12px 32px 28px; } }
+    @media (forced-colors: active) { nav a { border: 1px solid ButtonText; } }
+  </style>
+</head>
+<body>
+<header>Keyfly</header>
+<nav><a href="#fr">Français</a><a href="#en">English</a></nav>
+
+<main>
+<section id="fr" lang="fr">
+  <h1>Keyfly – Politique de confidentialité</h1>
+  <p>En vigueur le 14 décembre 2026.</p>
+  <p>Keyfly est un lanceur pour Windows&nbsp;: vous associez un mot-clé à des programmes, des dossiers, des fichiers ou des sites web, et vous les ouvrez en le tapant. Aucun compte n’est demandé.</p>
+
+  <h2>Qui nous sommes</h2>
+  <p>Éditeur et responsable des données&nbsp;: pmeig, à titre personnel. Contact pour toute question sur vos données&nbsp;: <a href="mailto:pierrick.workplace@gmail.com?subject=Keyfly%20-%20confidentialit%C3%A9">pierrick.workplace@gmail.com</a>.</p>
+
+  <h2>Données enregistrées sur votre PC</h2>
+  <p>Keyfly enregistre localement vos entrées (mots-clés, noms, chemins, adresses, arguments, dossiers de démarrage, délais), l’épinglage, le nombre et la date des lancements, vos réglages, vos images personnalisées et un cache d’aperçus.</p>
+  <p>Il tient aussi des journaux techniques sur votre PC (7 fichiers quotidiens au plus par composant). Ils ne contiennent ni les mots-clés, ni les noms, ni les chemins, ni les adresses, ni les arguments de vos entrées, ni vos recherches.</p>
+
+  <h2>Accès au réseau</h2>
+  <p>Les aperçus sont activés par défaut. Quand l’aperçu d’un site web que vous avez enregistré manque, Keyfly contacte ce site pour récupérer son image d’aperçu&nbsp;; si cette image est hébergée sur un autre serveur, ce serveur est contacté aussi. Keyfly n’envoie pas de cookies. Comme pour toute connexion, ces serveurs reçoivent votre adresse IP. Vous pouvez désactiver les aperçus dans les réglages.</p>
+
+  <h2>Ce que Keyfly ne fait pas</h2>
+  <p>Keyfly n’envoie pas vos données à l’éditeur. Il n’intègre ni mesure d’audience, ni publicité, ni envoi de rapports de plantage.</p>
+
+  <h2>Ce que vous ouvrez</h2>
+  <p>Les programmes, fichiers et sites lancés depuis Keyfly ont leurs propres règles de confidentialité. L’interface est affichée par le runtime Microsoft Edge WebView2, qui relève de la <a href="https://privacy.microsoft.com/privacystatement">déclaration de confidentialité de Microsoft</a>.</p>
+
+  <h2>Mots de passe (fonction future)</h2>
+  <p>Keyfly ne propose pas aujourd’hui de coffre de mots de passe. Cette fonction est prévue dans une version future. Si elle est diffusée, cette page sera mise à jour avant sa diffusion pour indiquer ce qui est enregistré, où, et comment c’est protégé.</p>
+
+  <h2>Vos choix</h2>
+  <p>Vous pouvez modifier ou supprimer chaque entrée, vider le cache d’aperçus et désinstaller l’application, ce qui supprime ses données.</p>
+
+  <h2>Modifications</h2>
+  <p>Si cette politique change, la nouvelle version est publiée à cette adresse avec sa date.</p>
+</section>
+
+<section id="en" lang="en">
+  <h1>Keyfly – Privacy policy</h1>
+  <p>Effective 14 December 2026.</p>
+  <p>Keyfly is a launcher for Windows: you give a keyword to programs, folders, files or websites, and open them by typing it. No account is required.</p>
+
+  <h2>Who we are</h2>
+  <p>Publisher and data controller: pmeig, as an individual. Contact for any question about your data: <a href="mailto:pierrick.workplace@gmail.com?subject=Keyfly%20-%20privacy">pierrick.workplace@gmail.com</a>.</p>
+
+  <h2>Data stored on your PC</h2>
+  <p>Keyfly stores your entries locally (keywords, names, paths, addresses, arguments, start-in folders, delays), pinning, launch counts and dates, your settings, your custom images and a preview cache.</p>
+  <p>It also keeps technical logs on your PC (at most 7 daily files per component). They contain none of the keywords, names, paths, addresses or arguments of your entries, and none of your searches.</p>
+
+  <h2>Network access</h2>
+  <p>Previews are on by default. When the preview of a website you registered is missing, Keyfly contacts that website to retrieve its preview image; if the image is hosted on another server, that server is contacted too. Keyfly sends no cookies. As with any connection, these servers receive your IP address. You can turn previews off in Settings.</p>
+
+  <h2>What Keyfly does not do</h2>
+  <p>Keyfly does not send your data to the publisher. It contains no analytics, no advertising and no crash reporting.</p>
+
+  <h2>What you open</h2>
+  <p>Programs, files and websites launched from Keyfly have their own privacy practices. The interface is displayed by the Microsoft Edge WebView2 Runtime, which is covered by <a href="https://privacy.microsoft.com/privacystatement">Microsoft’s privacy statement</a>.</p>
+
+  <h2>Passwords (future feature)</h2>
+  <p>Keyfly does not offer a password vault today. This feature is planned for a future version. If it is released, this page will be updated before its release to say what is stored, where, and how it is protected.</p>
+
+  <h2>Your choices</h2>
+  <p>You can edit or delete any entry, clear the preview cache, and uninstall the app, which removes its data.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version is published at this address with its date.</p>
+</section>
+</main>
+</body>
+</html>

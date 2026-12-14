@@ -19,6 +19,7 @@ reachable on port 18443 (shared IPv4 of the box), and Android only verifies App 
 | `/ac/asimov-ac-mark.svg`, `/ac/positron-ac-mark.svg` | Marks (44x44 header image) of Asimov AC (Saturn Band, ringed planet on an opaque dark square, simplified small-size master: every AC page except computer) and of Positron AC (« fused cross »: a planet with two crossed rings, small-size master: computer page) |
 | `/ac/privacy.html` | Privacy policy of AC (French then English; source of truth) |
 | `/ac/delete-account.html` | Account deletion page of AC (French then English; source of truth) |
+| `/keyfly/privacy.html` | Privacy policy of Keyfly, Windows launcher (French then English; source of truth) |
 
 No secret here: the invitation token is only in the link that is shared, like before. The pairing codes of AC stay after the `#`, never sent to this site; the one exception is the Google Play link of `/ac/pair`, whose install referrer carries them to Google (a 5-minute code and the public code of the machine).
 
