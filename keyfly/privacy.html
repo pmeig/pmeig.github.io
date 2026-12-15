@@ -39,7 +39,7 @@
 <main>
 <section id="fr" lang="fr">
   <h1>Keyfly – Politique de confidentialité</h1>
-  <p>En vigueur le 14 décembre 2026.</p>
+  <p>En vigueur le 15 décembre 2026.</p>
   <p>Keyfly est un lanceur pour Windows&nbsp;: vous associez un mot-clé à des programmes, des dossiers, des fichiers ou des sites web, et vous les ouvrez en le tapant. Aucun compte n’est demandé.</p>
 
   <h2>Qui nous sommes</h2>
@@ -69,17 +69,17 @@
   <p>Les programmes, fichiers et sites lancés depuis Keyfly ont leurs propres règles de confidentialité. L’interface est affichée par le runtime Microsoft Edge WebView2, qui relève de la <a href="https://privacy.microsoft.com/privacystatement">déclaration de confidentialité de Microsoft</a>.</p>
 
   <h2>Coffre de mots de passe</h2>
-  <p>Selon sa version, Keyfly propose un coffre de mots de passe. Il est facultatif&nbsp;: rien n’y est enregistré tant que vous n’en créez pas un. Il est entièrement local&nbsp;: ni compte, ni serveur, ni cloud, ni synchronisation assurée par Keyfly. L’éditeur ne reçoit ni le coffre, ni votre mot de passe principal, ni vos clés, et ne peut rien récupérer pour vous.</p>
+  <p>Keyfly propose un coffre de mots de passe, à côté du lanceur. Il est facultatif&nbsp;: rien n’y est enregistré tant que vous n’en créez pas un. Il est entièrement local&nbsp;: ni compte, ni serveur, ni cloud, ni synchronisation assurée par Keyfly. L’éditeur ne reçoit ni le coffre, ni votre mot de passe principal, ni vos clés, et ne peut rien récupérer pour vous.</p>
   <ul>
-    <li><strong>Ce qu’il contient.</strong> Les noms, identifiants, mots de passe et anciens mots de passe, adresses, notes, étiquettes, groupes et images de vos fiches, leur lien éventuel avec un mot-clé du lanceur, leur nombre et leur date d’utilisation, et les champs supplémentaires repris d’un fichier KeePass importé.</li>
+    <li><strong>Ce qu’il contient.</strong> Les noms, identifiants, mots de passe et anciens mots de passe, adresses, notes, étiquettes, groupes et images de vos fiches, leur lien éventuel avec un mot-clé du lanceur, leur nombre et leur date d’utilisation, et les champs supplémentaires repris d’un fichier KDBX importé.</li>
     <li><strong>Où.</strong> Dans le fichier chiffré <code>coffre.kfvault</code> de votre dossier de données (chiffrement XChaCha20-Poly1305, clés dérivées avec Argon2id). La version précédente est gardée à côté, chiffrée elle aussi (<code>coffre.kfvault.bak</code>). Dans un dossier synchronisé, le service de synchronisation reçoit ces fichiers chiffrés.</li>
-    <li><strong>Hors du fichier chiffré.</strong> Keyfly garde en clair sur votre PC les réglages du coffre, le nombre et la date des essais de mot de passe ratés, le nombre et la taille des icônes téléchargées et, pour chaque entrée du lanceur liée à des fiches, leur nombre&nbsp;: aucun nom, identifiant ni mot de passe.</li>
+    <li><strong>Hors du contenu chiffré.</strong> L’en-tête du fichier du coffre reste lisible&nbsp;: un identifiant du coffre, sa date de création, les paramètres de dérivation de clé et les clés publiques qui servent à l’ouvrir&nbsp;; ni nombre de fiches, ni nom. L’information d’identification de Windows qui porte la clé de ce PC indique aussi l’emplacement du fichier du coffre. Keyfly garde aussi en clair sur votre PC les réglages du coffre, le nombre et la date des essais de mot de passe ratés, le nombre et la taille des icônes téléchargées et, pour chaque entrée du lanceur liée à des fiches, leur nombre&nbsp;: aucun nom, identifiant ni mot de passe.</li>
     <li><strong>Qui peut l’ouvrir.</strong> Il faut votre mot de passe principal, qui n’est jamais enregistré, et la clé de ce PC, conservée dans le Gestionnaire d’identification de Windows. Sur un autre PC, ou après une réinstallation de Windows, il faut le mot de passe principal et la clé de secours. Un PC ainsi reconnu le reste, même si vous changez de clé de secours. Sans le mot de passe principal, personne ne peut ouvrir le coffre.</li>
     <li><strong>Carte de secours.</strong> Vous pouvez copier la clé de secours, l’afficher en QR code ou l’enregistrer en PDF. Le PDF et le QR code contiennent la clé en clair&nbsp;: conservez-les à l’abri, ailleurs que sur ce PC. L’application qui scanne le QR code reçoit la clé et suit ses propres règles.</li>
     <li><strong>Verrouillage.</strong> Le coffre se verrouille après 5 minutes d’inactivité (durée réglable), au verrouillage de la session Windows et à la mise en veille (réglable), et quand vous quittez Keyfly.</li>
     <li><strong>Presse-papiers.</strong> Une valeur copiée depuis le coffre passe par le presse-papiers de Windows, sans entrer dans son historique ni dans son presse-papiers cloud. Keyfly l’efface après 30 secondes (durée réglable), au verrouillage et à la fermeture, si elle s’y trouve encore. D’autres logiciels, par exemple un gestionnaire de presse-papiers tiers, peuvent la lire entre-temps.</li>
     <li><strong>Saisie automatique.</strong> Uniquement à votre demande, Keyfly tape l’identifiant et le mot de passe dans la fenêtre qui était active, sans passer par le presse-papiers.</li>
-    <li><strong>Import.</strong> Vous pouvez importer un fichier CSV, KeePass (<code>.kdbx</code>) ou Keyfly (<code>.kfx</code>). Il est lu sur votre PC et n’est pas modifié. Un fichier CSV contient vos mots de passe en clair&nbsp;: Keyfly propose de le mettre à la corbeille, que vous devez ensuite vider.</li>
+    <li><strong>Import.</strong> Vous pouvez importer un fichier CSV, un fichier au format KDBX de KeePass (<code>.kdbx</code>, avec son fichier clé si besoin) ou un fichier Keyfly (<code>.kfx</code>). Il est lu sur votre PC et n’est pas modifié. Un fichier CSV contient vos mots de passe en clair&nbsp;: Keyfly propose de le mettre à la corbeille, que vous devez ensuite vider.</li>
     <li><strong>Export.</strong> Un export (<code>.kfx</code> ou <code>.kdbx</code>) est toujours chiffré avec un mot de passe d’export que vous choisissez. Ce mot de passe suffit à l’ouvrir, sans la clé de ce PC ni la clé de secours.</li>
   </ul>
 
@@ -93,7 +93,7 @@
 
 <section id="en" lang="en">
   <h1>Keyfly – Privacy policy</h1>
-  <p>Effective 14 December 2026.</p>
+  <p>Effective 15 December 2026.</p>
   <p>Keyfly is a launcher for Windows: you give a keyword to programs, folders, files or websites, and open them by typing it. No account is required.</p>
 
   <h2>Who we are</h2>
@@ -123,17 +123,17 @@
   <p>Programs, files and websites launched from Keyfly have their own privacy practices. The interface is displayed by the Microsoft Edge WebView2 Runtime, which is covered by <a href="https://privacy.microsoft.com/privacystatement">Microsoft’s privacy statement</a>.</p>
 
   <h2>Password vault</h2>
-  <p>Depending on its version, Keyfly offers a password vault. It is optional: nothing is stored in it until you create one. It is fully local: no account, no server, no cloud, no syncing by Keyfly. The publisher receives neither the vault, your master password nor your keys, and cannot recover anything for you.</p>
+  <p>Keyfly offers a password vault alongside the launcher. It is optional: nothing is stored in it until you create one. It is fully local: no account, no server, no cloud, no syncing by Keyfly. The publisher receives neither the vault, your master password nor your keys, and cannot recover anything for you.</p>
   <ul>
-    <li><strong>What it holds.</strong> The names, user names, passwords and old passwords, addresses, notes, tags, groups and pictures of your items, their link to a launcher keyword if any, how often and when they were last used, and the extra fields carried over from an imported KeePass file.</li>
+    <li><strong>What it holds.</strong> The names, user names, passwords and old passwords, addresses, notes, tags, groups and pictures of your items, their link to a launcher keyword if any, how often and when they were last used, and the extra fields carried over from an imported KDBX file.</li>
     <li><strong>Where.</strong> In the encrypted file <code>coffre.kfvault</code> in your data folder (XChaCha20-Poly1305 encryption, keys derived with Argon2id). The previous version is kept beside it, also encrypted (<code>coffre.kfvault.bak</code>). In a synced folder, the sync service receives these encrypted files.</li>
-    <li><strong>Outside the encrypted file.</strong> Keyfly keeps unencrypted on your PC the vault settings, the number and time of failed password attempts, the number and size of downloaded icons and, for each launcher entry linked to items, how many there are: no name, user name or password.</li>
+    <li><strong>Outside the encrypted content.</strong> The header of the vault file stays readable: a vault identifier, its creation date, the key derivation parameters and the public keys used to open it; no item count and no name. The Windows credential that holds this PC’s key also records the location of the vault file. Keyfly also keeps unencrypted on your PC the vault settings, the number and time of failed password attempts, the number and size of downloaded icons and, for each launcher entry linked to items, how many there are: no name, user name or password.</li>
     <li><strong>Who can open it.</strong> It takes your master password, which is never stored, and this PC’s key, kept in Windows Credential Manager. On another PC, or after reinstalling Windows, it takes the master password and the recovery key. A PC recognized this way stays recognized, even if you change the recovery key. Without the master password, nobody can open the vault.</li>
     <li><strong>Recovery card.</strong> You can copy the recovery key, show it as a QR code or save it as a PDF. The PDF and the QR code contain the key in clear: keep them safe, away from this PC. The app that scans the QR code receives the key and follows its own rules.</li>
     <li><strong>Locking.</strong> The vault locks after 5 minutes of inactivity (adjustable), when your Windows session locks or the PC goes to sleep (adjustable), and when you quit Keyfly.</li>
     <li><strong>Clipboard.</strong> A value copied from the vault goes through the Windows clipboard, without entering its history or its cloud clipboard. Keyfly clears it after 30 seconds (adjustable), on lock and on quit, if it is still there. Other software, such as a third-party clipboard manager, can read it in the meantime.</li>
     <li><strong>Auto-type.</strong> Only when you ask, Keyfly types the user name and password into the window that was active, without using the clipboard.</li>
-    <li><strong>Import.</strong> You can import a CSV, KeePass (<code>.kdbx</code>) or Keyfly (<code>.kfx</code>) file. It is read on your PC and not modified. A CSV file holds your passwords in clear: Keyfly offers to move it to the Recycle Bin, which you then need to empty.</li>
+    <li><strong>Import.</strong> You can import a CSV file, a file in the KeePass KDBX format (<code>.kdbx</code>, with its key file if needed) or a Keyfly file (<code>.kfx</code>). It is read on your PC and not modified. A CSV file holds your passwords in clear: Keyfly offers to move it to the Recycle Bin, which you then need to empty.</li>
     <li><strong>Export.</strong> An export (<code>.kfx</code> or <code>.kdbx</code>) is always encrypted with an export password you choose. That password alone opens it, without this PC’s key or the recovery key.</li>
   </ul>
 
