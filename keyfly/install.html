@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- First script on purpose: it takes the fragment out of the address before anything else loads. -->
+  <script src="landing.js" data-page="install"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1c1c1c">
+  <title>Keyfly – Installer / Install</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <main id="screen">
+    <div class="ring">
+      <img id="mark" src="keyfly-coffre-mark.png" alt="" width="96" height="96">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle id="arc" class="arc" cx="50" cy="50" r="46" pathLength="100"/></svg>
+    </div>
+    <div id="live" role="status">
+      <h1 id="title" tabindex="-1">Keyfly</h1>
+      <p id="text"></p>
+    </div>
+    <p id="badge" class="badge" hidden></p>
+    <ol id="steps" class="steps" hidden></ol>
+    <div id="actions" class="actions"></div>
+    <p id="note" class="note" hidden></p>
+    <noscript>
+      <p>JavaScript est désactivé. / JavaScript is off.</p>
+      <p><a href="https://apps.microsoft.com/detail/9NGZC1LK5XFN">Windows : Microsoft Store</a></p>
+      <p><a href="https://pmeig-keyfly.duckdns.org:18443/">iPhone : version web / web app</a></p>
+      <p>Android, Mac, Linux : bientôt / coming soon (Google Play, .dmg, Flathub)</p>
+    </noscript>
+  </main>
+  <footer id="foot" hidden><span id="wrong"></span> <button type="button" id="choose" class="link" aria-haspopup="dialog"></button></footer>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <h2 id="sheet-title"></h2>
+    <ul id="rows"></ul>
+    <button type="button" id="close" class="btn sec"></button>
+  </dialog>
+</body>
+</html>
