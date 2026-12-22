@@ -21,7 +21,7 @@ reachable on port 18443 (shared IPv4 of the box), and Android only verifies App 
 | `/ac/delete-account.html` | Account deletion page of AC (French then English; source of truth) |
 | `/keyfly/install` | Install page of Keyfly, redirect per device without a tap: Windows goes to the Microsoft Store, iPhone/iPad and unknown devices to the web app; Android, Mac and Linux show "coming soon" (Google Play, direct .dmg download, Flathub) until their switch is set at the top of `keyfly/landing.js`. A device with several offers gets a choice sheet; Back never redirects again (history state, nothing stored) |
 | `/keyfly/sync#…` | QR code of a Keyfly sync: same code (`keyfly/landing.js`). The fragment (one-time secret) is removed from the address first, kept in memory only, never sent or stored. Android: `intent://` to `com.keyfly.vault`; other devices: as the install page. App Links (`assetlinks.json` entry) still to add: needs the SHA-256 fingerprints of the signing keys |
-| `/keyfly/privacy.html` | Privacy policy of Keyfly, Windows launcher (French then English; source of truth) |
+| `/keyfly/privacy.html` | Privacy policy of Keyfly: Windows launcher and vault, Android app, web app (PWA), syncing (French then English; source of truth; version 3, 2026-12-22; contact = e-mail or GitHub Issues of pmeig/keyfly) |
 
 No secret here: the invitation token is only in the link that is shared, like before. The pairing codes of AC stay after the `#`, never sent to this site; the one exception is the Google Play link of `/ac/pair`, whose install referrer carries them to Google (a 5-minute code and the public code of the machine).
 
