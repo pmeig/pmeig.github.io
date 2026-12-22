@@ -16,6 +16,7 @@
     header { display: flex; align-items: center; min-height: 56px; margin: 0 0 8px; font-weight: 600; font-size: 20px; letter-spacing: 0.08em; }
     h1 { margin: 24px 0 8px; font-size: 1.6rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
     h2 { margin: 1.8rem 0 0.4rem; font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+    h3 { margin: 1.4rem 0 0.3rem; font-size: 1rem; font-weight: 600; line-height: 1.3; }
     p, li { max-width: 68ch; }
     ul { padding-left: 1.4rem; }
     li { margin: 0.25rem 0; }
@@ -39,11 +40,12 @@
 <main>
 <section id="fr" lang="fr">
   <h1>Keyfly – Politique de confidentialité</h1>
-  <p>En vigueur le 15 décembre 2026.</p>
-  <p>Keyfly est un lanceur pour Windows&nbsp;: vous associez un mot-clé à des programmes, des dossiers, des fichiers ou des sites web, et vous les ouvrez en le tapant. Aucun compte n’est demandé.</p>
+  <p>En vigueur le 22 décembre 2026 (version 3 de cette politique&nbsp;; la version 2 datait du 15 décembre 2026 et ne couvrait que Windows).</p>
+  <p>Keyfly est un lanceur pour Windows&nbsp;: vous associez un mot-clé à des programmes, des dossiers, des fichiers ou des sites web, et vous les ouvrez en le tapant. Il propose aussi un coffre de mots de passe, que vous retrouvez dans une application Android et dans une application web installable (PWA). Aucun compte n’est demandé.</p>
+  <p>Cette page couvre les trois&nbsp;: les sections «&nbsp;Données enregistrées sur votre PC&nbsp;» à «&nbsp;Ce que vous ouvrez&nbsp;» concernent le lanceur Windows&nbsp;; «&nbsp;Coffre de mots de passe&nbsp;» concerne le coffre de Windows&nbsp;; «&nbsp;Application Android&nbsp;», «&nbsp;Application web (PWA)&nbsp;» et «&nbsp;Synchronisation entre vos appareils&nbsp;» concernent les téléphones et la synchronisation.</p>
 
   <h2>Qui nous sommes</h2>
-  <p>Éditeur et responsable des données&nbsp;: pmeig, à titre personnel. Contact pour toute question sur vos données&nbsp;: <a href="mailto:pierrick.workplace@gmail.com?subject=Keyfly%20-%20confidentialit%C3%A9">pierrick.workplace@gmail.com</a>.</p>
+  <p>Éditeur et responsable des données&nbsp;: pmeig, à titre personnel. Contact pour toute question sur vos données&nbsp;: ouvrez un ticket sur <a href="https://github.com/pmeig/keyfly/issues">github.com/pmeig/keyfly/issues</a> (page publique&nbsp;: n’y écrivez ni mot de passe ni donnée personnelle).</p>
 
   <h2>Données enregistrées sur votre PC</h2>
   <p>Keyfly enregistre localement vos entrées (mots-clés, noms, chemins, adresses, arguments, dossiers de démarrage, délais), l’épinglage, le nombre et la date des lancements, vos réglages, vos images personnalisées et un cache d’aperçus. Ces données sont enregistrées par défaut dans le dossier <code>Documents\keyFly</code> de votre compte Windows, ou dans le dossier que vous choisissez dans les réglages. Si vous choisissez un dossier synchronisé (OneDrive, Dropbox, etc.), le service de synchronisation reçoit ces données.</p>
@@ -63,13 +65,13 @@
   <p>Installé depuis le Microsoft Store, Keyfly vérifie auprès du Store si une version plus récente existe, environ 2 minutes après son démarrage puis toutes les 6 heures. Quand Windows l’autorise, il la télécharge par le service du Microsoft Store, puis l’installe et redémarre lorsque sa fenêtre est masquée.</p>
 
   <h2>Ce que Keyfly ne fait pas</h2>
-  <p>Keyfly n’envoie pas vos données à l’éditeur. Il n’intègre ni mesure d’audience, ni publicité, ni envoi de rapports de plantage.</p>
+  <p>Keyfly n’envoie pas vos données à l’éditeur, sur aucun de ses trois supports. Il n’intègre ni mesure d’audience, ni publicité, ni envoi de rapports de plantage. L’éditeur n’a ni serveur de comptes ni base de données&nbsp;: il ne détient aucune de vos données.</p>
 
   <h2>Ce que vous ouvrez</h2>
   <p>Les programmes, fichiers et sites lancés depuis Keyfly ont leurs propres règles de confidentialité. L’interface est affichée par le runtime Microsoft Edge WebView2, qui relève de la <a href="https://privacy.microsoft.com/privacystatement">déclaration de confidentialité de Microsoft</a>.</p>
 
   <h2>Coffre de mots de passe</h2>
-  <p>Keyfly propose un coffre de mots de passe, à côté du lanceur. Il est facultatif&nbsp;: rien n’y est enregistré tant que vous n’en créez pas un. Il est entièrement local&nbsp;: ni compte, ni serveur, ni cloud, ni synchronisation assurée par Keyfly. L’éditeur ne reçoit ni le coffre, ni votre mot de passe principal, ni vos clés, et ne peut rien récupérer pour vous.</p>
+  <p>Keyfly propose un coffre de mots de passe, à côté du lanceur. Il est facultatif&nbsp;: rien n’y est enregistré tant que vous n’en créez pas un. Il est entièrement local&nbsp;: ni compte, ni serveur, ni cloud. La seule synchronisation proposée se fait directement entre vos appareils (voir «&nbsp;Synchronisation entre vos appareils&nbsp;»). L’éditeur ne reçoit ni le coffre, ni votre mot de passe principal, ni vos clés, et ne peut rien récupérer pour vous.</p>
   <ul>
     <li><strong>Ce qu’il contient.</strong> Les noms, identifiants, mots de passe et anciens mots de passe, adresses, notes, étiquettes, groupes et images de vos fiches, leur lien éventuel avec un mot-clé du lanceur, leur nombre et leur date d’utilisation, et les champs supplémentaires repris d’un fichier KDBX importé.</li>
     <li><strong>Où.</strong> Dans le fichier chiffré <code>coffre.kfvault</code> de votre dossier de données (chiffrement XChaCha20-Poly1305, clés dérivées avec Argon2id). La version précédente est gardée à côté, chiffrée elle aussi (<code>coffre.kfvault.bak</code>). Dans un dossier synchronisé, le service de synchronisation reçoit ces fichiers chiffrés.</li>
@@ -83,21 +85,65 @@
     <li><strong>Export.</strong> Un export (<code>.kfx</code> ou <code>.kdbx</code>) est toujours chiffré avec un mot de passe d’export que vous choisissez. Ce mot de passe suffit à l’ouvrir, sans la clé de ce PC ni la clé de secours.</li>
   </ul>
 
+  <h2>Application Android</h2>
+  <p>L’application Android Keyfly est le coffre de mots de passe sur votre téléphone. Aucun compte n’est demandé. L’éditeur ne reçoit ni le coffre, ni votre mot de passe principal, ni vos clés, ni votre position, et ne peut rien récupérer pour vous. L’application n’intègre ni mesure d’audience, ni publicité, ni envoi de rapports de plantage.</p>
+  <ul>
+    <li><strong>Où sont vos données.</strong> Dans le stockage privé de l’application, que les autres applications ne lisent pas&nbsp;: un fichier de coffre chiffré (XChaCha20-Poly1305, clés dérivées de votre mot de passe principal avec Argon2id) et quelques fichiers de réglages (délais de verrouillage et de presse-papiers, thème, compteurs d’utilisation). Une clé propre à ce téléphone, protégée par le Keystore d’Android, scelle en plus le fichier de clé de l’appareil. Les sauvegardes dans le cloud et les transferts d’appareil à appareil d’Android sont désactivés pour l’application&nbsp;: rien n’en part.</li>
+    <li><strong>Déverrouillage.</strong> Avec votre mot de passe principal, qui n’est jamais enregistré. Si vous l’activez, l’empreinte ou le visage&nbsp;: c’est la fenêtre du système (BiometricPrompt) qui s’en charge&nbsp;; Keyfly ne reçoit ni empreinte ni image de visage, seulement la réponse du système, qui libère une clé du Keystore.</li>
+    <li><strong>Verrouillage.</strong> Le coffre se verrouille après 1 minute hors de l’application (durée réglable) et quand l’écran du téléphone s’éteint.</li>
+    <li><strong>Captures d’écran.</strong> Dans l’application publiée, les captures d’écran et l’enregistrement de l’écran sont bloqués, et l’aperçu dans le sélecteur d’applications est vide.</li>
+    <li><strong>Presse-papiers.</strong> Une valeur copiée est marquée comme sensible (elle n’apparaît pas dans l’aperçu du presse-papiers et dans l’historique du clavier, Android 13 et suivants) et Keyfly l’efface après 30 secondes (10 secondes, 1 minute ou 2 minutes au choix) si elle s’y trouve encore. D’autres applications autorisées par Android à lire le presse-papiers peuvent la lire entre-temps.</li>
+    <li><strong>Saisie automatique.</strong> Si vous choisissez Keyfly comme service de saisie automatique dans les réglages d’Android, le système lui indique l’application ou le site (domaine) qui demande une saisie et la structure des champs de l’écran, pour qu’il propose une fiche. Pour proposer des fiches sans déverrouiller, Keyfly tient un index&nbsp;: pour chaque lien d’une fiche (site ou application), le nom de la fiche et son identifiant interne, jamais d’identifiant de connexion, de mot de passe, de note ni de clé. Cet index est scellé par la clé du téléphone, il est mis à jour à chaque changement du coffre, et il est effacé quand vous désactivez le réglage «&nbsp;Suggestions sans déverrouiller&nbsp;» (activé par défaut) ou supprimez le coffre. L’identifiant et le mot de passe ne sont lus qu’après le déverrouillage, et ne sont remis qu’à l’application qui demande, par le système. Keyfly peut aussi proposer d’enregistrer une connexion que vous venez de saisir, si vous l’acceptez.</li>
+    <li><strong>Applications installées.</strong> Pour lier une fiche à une application, Keyfly lit sur votre téléphone la liste des applications qui ont une icône de lancement. Cette liste reste sur le téléphone.</li>
+    <li><strong>Fichiers.</strong> Vous pouvez importer ou exporter un fichier CSV, un fichier KeePass (<code>.kdbx</code>) ou un fichier Keyfly (<code>.kfx</code>) et choisir un dossier, uniquement par le sélecteur de fichiers d’Android, à l’endroit que vous indiquez. Keyfly ne lit que ce que vous choisissez. Un fichier CSV contient vos mots de passe en clair&nbsp;; un export <code>.kfx</code> ou <code>.kdbx</code> est chiffré avec le mot de passe d’export que vous choisissez.</li>
+    <li><strong>Mises à jour.</strong> Installée depuis Google Play, l’application demande à Google Play s’il existe une version plus récente et propose de l’installer par le service de mise à jour de Google Play. Google reçoit cette demande selon sa propre <a href="https://policies.google.com/privacy">politique de confidentialité</a>.</li>
+  </ul>
+  <h3>Autorisations demandées par l’application Android</h3>
+  <ul>
+    <li><strong>Appareil photo.</strong> Pour lire le QR code de synchronisation affiché par l’autre appareil. L’image n’est lue qu’en direct pour y trouver le code&nbsp;: aucune photo ni vidéo n’est enregistrée ou envoyée. L’appareil photo est facultatif&nbsp;: vous pouvez saisir le code à la main.</li>
+    <li><strong>Biométrie.</strong> Pour le déverrouillage par empreinte ou visage décrit ci-dessus.</li>
+    <li><strong>Internet, état du réseau, état du Wi-Fi, modification de l’état du Wi-Fi et du réseau.</strong> Pour la synchronisation avec vos autres appareils sur le réseau local (voir plus bas). Keyfly n’accepte d’adresse que du réseau local (adresses privées) et ne contacte aucun serveur de l’éditeur. Seule exception&nbsp;: la vérification de mise à jour par Google Play ci-dessus.</li>
+    <li><strong>Bluetooth et appareils à proximité (Bluetooth).</strong> Pour synchroniser par Bluetooth quand il n’y a ni Wi-Fi commun ni câble. Sous Android 12 et suivants, l’autorisation «&nbsp;Appareils à proximité&nbsp;» est déclarée «&nbsp;jamais pour la position&nbsp;»&nbsp;: Keyfly s’en sert pour chercher et joindre l’appareil de la synchronisation, pas pour vous localiser.</li>
+    <li><strong>Appareils Wi-Fi à proximité (Android 13 et suivants) et position précise (jusqu’à Android 12L).</strong> Uniquement pour le Wi-Fi Aware et le Wi-Fi Direct, derniers recours de synchronisation entre deux téléphones sans réseau commun, demandés seulement quand tout le reste a échoué. Avant Android 13, Android lie ces deux radios à l’autorisation de position et à l’activation de la localisation&nbsp;: c’est une exigence du système. Keyfly ne lit, n’enregistre et n’envoie jamais votre position&nbsp;; il vérifie seulement que la localisation du téléphone est activée.</li>
+  </ul>
+  <p>Keyfly ne demande ni accès aux contacts, ni aux photos, ni au micro, ni aux notifications, ni au stockage général.</p>
+
+  <h2>Application web (PWA)</h2>
+  <p>L’application web Keyfly est une page web installable sur un téléphone. Le fichier du coffre chiffré (même format et même chiffrement que ci-dessus) et les réglages sont gardés dans le stockage du navigateur de votre appareil (IndexedDB, stockage local et système de fichiers privé du site)&nbsp;; le service worker de l’application garde aussi ses propres fichiers dans le cache du navigateur pour fonctionner hors connexion. Les données du coffre ne sont jamais envoyées au serveur qui héberge l’application.</p>
+  <ul>
+    <li><strong>Serveur d’hébergement.</strong> Quand l’application se charge ou vérifie une mise à jour, le serveur qui la distribue envoie les fichiers de l’application et reçoit une requête web ordinaire, avec l’adresse IP de votre appareil (comme tout site web). Il ne reçoit rien de votre coffre. L’application n’intègre ni mesure d’audience, ni publicité, ni envoi de rapports de plantage, ni police ni script d’un site tiers.</li>
+    <li><strong>Déverrouillage.</strong> Mot de passe principal, jamais enregistré&nbsp;; en option, le déverrouillage de l’appareil (Face ID sur iPhone) par une clé d’accès (WebAuthn) gérée par le système ou le navigateur&nbsp;: Keyfly ne reçoit pas votre biométrie. Selon votre appareil, cette clé d’accès peut être synchronisée par le fournisseur du système (par exemple le Trousseau iCloud d’Apple), qui suit ses propres règles.</li>
+    <li><strong>Presse-papiers.</strong> Une valeur copiée est effacée après 30 secondes. Les navigateurs ne laissent une page agir sur le presse-papiers que quand elle est au premier plan&nbsp;: l’effacement est donc fait au mieux, puis réessayé au prochain geste ou au retour de l’application.</li>
+    <li><strong>Appareil photo.</strong> Demandé par le navigateur pour lire le QR code de synchronisation, en direct, sans enregistrer d’image.</li>
+    <li><strong>Suppression.</strong> Dans les réglages, «&nbsp;Supprimer le coffre sur ce navigateur&nbsp;» (avec votre mot de passe principal) vide la base du navigateur, les réglages locaux, les caches et le système de fichiers privé du site. Vider les données du site dans le navigateur ou désinstaller l’application web fait de même.</li>
+  </ul>
+
+  <h2>Synchronisation entre vos appareils</h2>
+  <p>La synchronisation sert à garder le même coffre sur votre PC Windows, votre téléphone Android et l’application web. Elle se fait directement entre vos appareils, sans serveur de Keyfly, sans compte et sans passer par internet. Un appareil affiche un QR code (ou un code à 6 chiffres) et l’autre le saisit ou le scanne. Ce code sert à établir un canal chiffré de bout en bout (échange de clés SPAKE2 dérivé du code, puis canal chiffré Noise)&nbsp;; il est à usage unique et expire rapidement. Le code n’est jamais annoncé sur le réseau&nbsp;: seuls le nom de l’appareil et son adresse locale le sont, pour que l’autre appareil le trouve (mDNS, uniquement sur votre réseau local).</p>
+  <p>Selon ce qui est disponible, la liaison passe, dans cet ordre, par le Wi-Fi du réseau local, un câble USB, le Bluetooth, puis, en tout dernier recours entre deux téléphones, le Wi-Fi Aware ou le Wi-Fi Direct. Le lien peut aussi s’ouvrir depuis l’appareil photo du téléphone&nbsp;: la page <code>pmeig.github.io/keyfly/sync</code> reçoit alors votre visite, mais le secret du QR code est placé après le signe # de l’adresse, que votre navigateur n’envoie pas, et cette page le garde en mémoire seulement. Les pages <code>pmeig.github.io/keyfly/…</code> sont hébergées par GitHub Pages&nbsp;: GitHub reçoit votre visite avec les informations habituelles d’un site web, dont votre adresse IP (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>). Ces pages ne chargent aucun élément d’un site tiers.</p>
+  <p>Vous pouvez aussi échanger un fichier (<code>.kfx</code>, <code>.kdbx</code>, CSV) que vous choisissez vous-même&nbsp;: il passe alors par l’endroit que vous indiquez (un dossier, un service de synchronisation de fichiers de votre choix), qui suit ses propres règles.</p>
+
+  <h2>Enfants</h2>
+  <p>Keyfly ne s’adresse pas aux enfants. Keyfly ne collecte aucune donnée, de personne quelconque, y compris d’enfants.</p>
+
   <h2>Vos choix</h2>
   <p>Vous pouvez modifier ou supprimer chaque entrée, vider le cache d’aperçus et désinstaller l’application. La désinstallation ne supprime pas le dossier de données (<code>Documents\keyFly</code> ou le dossier que vous avez choisi) ni les fichiers exportés&nbsp;: pour tout effacer, supprimez-les vous-même.</p>
   <p>Vous pouvez modifier ou supprimer chaque fiche du coffre et effacer l’historique de ses mots de passe. La désinstallation ne supprime ni le coffre ni la clé de ce PC. Pour effacer le coffre, supprimez dans le dossier de données <code>coffre.kfvault</code>, <code>coffre.kfvault.bak</code> et les éventuels fichiers <code>coffre-replaced-…</code>, ainsi que vos exports et cartes de secours. Supprimez aussi, dans le Gestionnaire d’identification de Windows, les informations d’identification génériques dont le nom commence par <code>Keyfly:vault:</code>.</p>
+  <p>Sur Android, «&nbsp;Supprimer le coffre de ce téléphone&nbsp;» (réglages, avec votre mot de passe principal) efface du téléphone les fiches, le déverrouillage biométrique et la saisie automatique&nbsp;; désinstaller l’application supprime aussi son stockage privé. Dans l’application web, «&nbsp;Supprimer le coffre sur ce navigateur&nbsp;» vide le stockage du site. Vos autres appareils gardent leur propre copie.</p>
+  <p>L’éditeur ne détient aucune de vos données (ni compte, ni serveur, ni sauvegarde)&nbsp;: il n’y a donc rien à supprimer chez lui. Pour toute question, voir «&nbsp;Qui nous sommes&nbsp;».</p>
 
   <h2>Modifications</h2>
-  <p>Si cette politique change, la nouvelle version est publiée à cette adresse avec sa date.</p>
+  <p>Si cette politique change, la nouvelle version est publiée à cette adresse avec sa date et son numéro de version (version 3, 22 décembre 2026).</p>
 </section>
 
 <section id="en" lang="en">
   <h1>Keyfly – Privacy policy</h1>
-  <p>Effective 15 December 2026.</p>
-  <p>Keyfly is a launcher for Windows: you give a keyword to programs, folders, files or websites, and open them by typing it. No account is required.</p>
+  <p>Effective 22 December 2026 (version 3 of this policy; version 2 was dated 15 December 2026 and covered Windows only).</p>
+  <p>Keyfly is a launcher for Windows: you give a keyword to programs, folders, files or websites, and open them by typing it. It also offers a password vault, which you can use in an Android app and in an installable web app (PWA). No account is required.</p>
+  <p>This page covers all three: the sections “Data stored on your PC” to “What you open” are about the Windows launcher; “Password vault” is about the Windows vault; “Android app”, “Web app (PWA)” and “Syncing your devices” are about phones and syncing.</p>
 
   <h2>Who we are</h2>
-  <p>Publisher and data controller: pmeig, as an individual. Contact for any question about your data: <a href="mailto:pierrick.workplace@gmail.com?subject=Keyfly%20-%20privacy">pierrick.workplace@gmail.com</a>.</p>
+  <p>Publisher and data controller: pmeig, as an individual. Contact for any question about your data: open an issue at <a href="https://github.com/pmeig/keyfly/issues">github.com/pmeig/keyfly/issues</a> (a public page: do not write any password or personal data there).</p>
 
   <h2>Data stored on your PC</h2>
   <p>Keyfly stores your entries locally (keywords, names, paths, addresses, arguments, start-in folders, delays), pinning, launch counts and dates, your settings, your custom images and a preview cache. By default this data is stored in the <code>Documents\keyFly</code> folder of your Windows account, or in the folder you choose in Settings. If you choose a synced folder (OneDrive, Dropbox and so on), the sync service receives this data.</p>
@@ -117,13 +163,13 @@
   <p>When installed from the Microsoft Store, Keyfly asks the Store whether a newer version exists, about 2 minutes after it starts and then every 6 hours. When Windows allows it, it downloads that version through Microsoft’s Store service, then installs it and restarts while its window is hidden.</p>
 
   <h2>What Keyfly does not do</h2>
-  <p>Keyfly does not send your data to the publisher. It contains no analytics, no advertising and no crash reporting.</p>
+  <p>Keyfly does not send your data to the publisher, on any of its three platforms. It contains no analytics, no advertising and no crash reporting. The publisher runs no account server and no database: it holds none of your data.</p>
 
   <h2>What you open</h2>
   <p>Programs, files and websites launched from Keyfly have their own privacy practices. The interface is displayed by the Microsoft Edge WebView2 Runtime, which is covered by <a href="https://privacy.microsoft.com/privacystatement">Microsoft’s privacy statement</a>.</p>
 
   <h2>Password vault</h2>
-  <p>Keyfly offers a password vault alongside the launcher. It is optional: nothing is stored in it until you create one. It is fully local: no account, no server, no cloud, no syncing by Keyfly. The publisher receives neither the vault, your master password nor your keys, and cannot recover anything for you.</p>
+  <p>Keyfly offers a password vault alongside the launcher. It is optional: nothing is stored in it until you create one. It is fully local: no account, no server, no cloud. The only syncing offered is directly between your own devices (see “Syncing your devices”). The publisher receives neither the vault, your master password nor your keys, and cannot recover anything for you.</p>
   <ul>
     <li><strong>What it holds.</strong> The names, user names, passwords and old passwords, addresses, notes, tags, groups and pictures of your items, their link to a launcher keyword if any, how often and when they were last used, and the extra fields carried over from an imported KDBX file.</li>
     <li><strong>Where.</strong> In the encrypted file <code>coffre.kfvault</code> in your data folder (XChaCha20-Poly1305 encryption, keys derived with Argon2id). The previous version is kept beside it, also encrypted (<code>coffre.kfvault.bak</code>). In a synced folder, the sync service receives these encrypted files.</li>
@@ -137,12 +183,55 @@
     <li><strong>Export.</strong> An export (<code>.kfx</code> or <code>.kdbx</code>) is always encrypted with an export password you choose. That password alone opens it, without this PC’s key or the recovery key.</li>
   </ul>
 
+  <h2>Android app</h2>
+  <p>The Keyfly Android app is the password vault on your phone. No account is required. The publisher receives neither the vault, your master password, your keys nor your location, and cannot recover anything for you. The app contains no analytics, no advertising and no crash reporting.</p>
+  <ul>
+    <li><strong>Where your data is.</strong> In the app’s private storage, which other apps cannot read: an encrypted vault file (XChaCha20-Poly1305, keys derived from your master password with Argon2id) and a few settings files (lock and clipboard delays, theme, usage counters). A key specific to this phone, protected by the Android Keystore, additionally seals the device key file. Android cloud backup and device-to-device transfer are turned off for the app: nothing leaves through them.</li>
+    <li><strong>Unlocking.</strong> With your master password, which is never stored. If you turn it on, with your fingerprint or face: the system window (BiometricPrompt) does that; Keyfly receives no fingerprint or face image, only the system’s answer, which releases a Keystore key.</li>
+    <li><strong>Locking.</strong> The vault locks after 1 minute away from the app (adjustable) and when the phone screen turns off.</li>
+    <li><strong>Screenshots.</strong> In the published app, screenshots and screen recording are blocked, and the preview in the app switcher is blank.</li>
+    <li><strong>Clipboard.</strong> A copied value is flagged as sensitive (hidden from the clipboard preview and the keyboard history, Android 13 and later) and Keyfly clears it after 30 seconds (10 seconds, 1 minute or 2 minutes, your choice) if it is still there. Other apps that Android allows to read the clipboard can read it in the meantime.</li>
+    <li><strong>Autofill.</strong> If you choose Keyfly as the autofill service in Android settings, the system tells it which app or website (domain) asks for a fill and the structure of the fields on the screen, so that it can offer an item. To offer items without unlocking, Keyfly keeps an index: for each link of an item (site or app), the item’s name and its internal identifier, never a user name, password, note or key. That index is sealed by the phone’s key, is updated whenever the vault changes, and is erased when you turn off the “Suggestions without unlocking” setting (on by default) or delete the vault. The user name and password are read only after unlock, and are handed only to the app that asks, through the system. Keyfly may also offer to save a login you have just typed, if you accept.</li>
+    <li><strong>Installed apps.</strong> To link an item to an app, Keyfly reads on your phone the list of apps that have a launcher icon. That list stays on the phone.</li>
+    <li><strong>Files.</strong> You can import or export a CSV file, a KeePass file (<code>.kdbx</code>) or a Keyfly file (<code>.kfx</code>) and choose a folder, only through Android’s file picker, at the place you choose. Keyfly reads only what you choose. A CSV file holds your passwords in clear; a <code>.kfx</code> or <code>.kdbx</code> export is encrypted with the export password you choose.</li>
+    <li><strong>Updates.</strong> When installed from Google Play, the app asks Google Play whether a newer version exists and offers to install it through Google Play’s update service. Google receives that request under its own <a href="https://policies.google.com/privacy">privacy policy</a>.</li>
+  </ul>
+  <h3>Permissions requested by the Android app</h3>
+  <ul>
+    <li><strong>Camera.</strong> To read the sync QR code shown by the other device. The image is read live only to find the code: no photo or video is recorded or sent. The camera is optional: you can type the code by hand.</li>
+    <li><strong>Biometrics.</strong> For the fingerprint or face unlock described above.</li>
+    <li><strong>Internet, network state, Wi-Fi state, changing the Wi-Fi and network state.</strong> For syncing with your other devices on the local network (see below). Keyfly only accepts local-network (private) addresses and contacts no server of the publisher. The one exception is the Google Play update check above.</li>
+    <li><strong>Bluetooth and nearby devices (Bluetooth).</strong> To sync over Bluetooth when there is no shared Wi-Fi or cable. On Android 12 and later, the “Nearby devices” permission is declared “never for location”: Keyfly uses it to find and reach the sync device, not to locate you.</li>
+    <li><strong>Nearby Wi-Fi devices (Android 13 and later) and precise location (up to Android 12L).</strong> Only for Wi-Fi Aware and Wi-Fi Direct, the last-resort ways to sync two phones with no shared network, asked for only when everything else has failed. Before Android 13, Android ties these two radios to the location permission and to location being switched on: that is a system requirement. Keyfly never reads, stores or sends your location; it only checks that the phone’s location setting is on.</li>
+  </ul>
+  <p>Keyfly asks for no access to contacts, photos, microphone, notifications or general storage.</p>
+
+  <h2>Web app (PWA)</h2>
+  <p>The Keyfly web app is a web page that can be installed on a phone. The encrypted vault file (same format and encryption as above) and the settings are kept in your device’s browser storage (IndexedDB, local storage and the site’s private file system); the app’s service worker also keeps its own files in the browser cache to work offline. Vault data is never sent to the server that hosts the app.</p>
+  <ul>
+    <li><strong>Hosting server.</strong> When the app loads or checks for an update, the server that distributes it sends the app’s files and receives an ordinary web request, with your device’s IP address (like any website). It receives nothing from your vault. The app contains no analytics, no advertising, no crash reporting, and no font or script from a third-party site.</li>
+    <li><strong>Unlocking.</strong> Master password, never stored; optionally, device unlock (Face ID on iPhone) through a passkey (WebAuthn) managed by the system or browser: Keyfly does not receive your biometrics. Depending on your device, that passkey may be synced by the system provider (for example Apple’s iCloud Keychain), which follows its own rules.</li>
+    <li><strong>Clipboard.</strong> A copied value is cleared after 30 seconds. Browsers only let a page act on the clipboard while it is in the foreground: clearing is therefore best effort, retried at the next tap or when the app comes back to the front.</li>
+    <li><strong>Camera.</strong> Requested by the browser to read the sync QR code, live, without saving any image.</li>
+    <li><strong>Deletion.</strong> In Settings, “Delete the vault on this browser” (with your master password) empties the browser database, the local settings, the caches and the site’s private file system. Clearing the site’s data in the browser or uninstalling the web app does the same.</li>
+  </ul>
+
+  <h2>Syncing your devices</h2>
+  <p>Syncing keeps the same vault on your Windows PC, your Android phone and the web app. It happens directly between your devices, with no Keyfly server, no account and not over the internet. One device shows a QR code (or a 6-digit code) and the other scans or types it. That code sets up an end-to-end encrypted channel (SPAKE2 key exchange derived from the code, then a Noise encrypted channel); it is single-use and expires quickly. The code is never announced on the network: only the device’s name and local address are, so the other device can find it (mDNS, on your local network only).</p>
+  <p>Depending on what is available, the link goes, in this order, over the local Wi-Fi, a USB cable, Bluetooth, then, as the very last resort between two phones, Wi-Fi Aware or Wi-Fi Direct. The link can also be opened from the phone’s camera: the page <code>pmeig.github.io/keyfly/sync</code> then receives your visit, but the QR code’s secret sits after the # sign of the address, which your browser does not send, and that page keeps it in memory only. The pages <code>pmeig.github.io/keyfly/…</code> are hosted by GitHub Pages: GitHub receives your visit with the usual web information, including your IP address (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>). These pages load nothing from a third-party site.</p>
+  <p>You can also exchange a file (<code>.kfx</code>, <code>.kdbx</code>, CSV) that you choose yourself: it then travels through the place you pick (a folder, a file-sync service of your choice), which follows its own rules.</p>
+
+  <h2>Children</h2>
+  <p>Keyfly is not directed at children. Keyfly collects no data from anyone, children included.</p>
+
   <h2>Your choices</h2>
   <p>You can edit or delete any entry, clear the preview cache, and uninstall the app. Uninstalling does not delete the data folder (<code>Documents\keyFly</code> or the folder you chose) or the files you exported: to erase everything, delete them yourself.</p>
   <p>You can edit or delete any vault item and clear its password history. Uninstalling removes neither the vault nor this PC’s key. To erase the vault, delete <code>coffre.kfvault</code>, <code>coffre.kfvault.bak</code> and any <code>coffre-replaced-…</code> files in the data folder, along with your exports and recovery cards. Also delete, in Windows Credential Manager, the generic credentials whose name starts with <code>Keyfly:vault:</code>.</p>
+  <p>On Android, “Delete the vault on this phone” (Settings, with your master password) erases the items, the biometric unlock and the autofill from the phone; uninstalling the app also removes its private storage. In the web app, “Delete the vault on this browser” empties the site’s storage. Your other devices keep their own copy.</p>
+  <p>The publisher holds none of your data (no account, no server, no backup): there is nothing to delete on its side. For any question, see “Who we are”.</p>
 
   <h2>Changes</h2>
-  <p>If this policy changes, the new version is published at this address with its date.</p>
+  <p>If this policy changes, the new version is published at this address with its date and version number (version 3, 22 December 2026).</p>
 </section>
 </main>
 </body>
