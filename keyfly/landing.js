@@ -5,9 +5,10 @@
   'use strict';
 
   // One switch per store not published yet: until it is set, the device reads "coming soon".
-  // Google Play: Keyfly is in closed testing (track alpha) and the listing is not public. While false, Android gets the web app
-  // first and the Play link only as "testers" (same pattern as PLAY_PUBLIC of /ac/pair); true once the listing is public.
-  var PLAY_PUBLISHED = false;
+  // Google Play: Keyfly is on the Play listing, still a closed test (track alpha). Android goes straight to Play; PLAY_CLOSED_TEST
+  // adds one line saying so, for a visitor who is not a tester and gets "not found". Set it to false once the listing is public.
+  var PLAY_PUBLISHED = true;
+  var PLAY_CLOSED_TEST = true;
   var MAC_DOWNLOAD_URL = ''; // the direct .dmg download, once published (not the Mac App Store, like Asimov AC)
   var FLATHUB_URL = ''; // the Flathub page, once published
 
@@ -63,7 +64,7 @@
       steps: ['Partager', 'Sur l’écran d’accueil', 'Ajouter'],
       scanTitle: 'Keyfly ne s’est pas ouvert ?', scanText: 'Touchez « Ouvrir dans Keyfly ». Si l’application n’est pas installée, installez-la depuis Google Play. Sinon, ouvrez Keyfly et scannez le QR code depuis l’application.',
       scanSteps: ['Ouvrez Keyfly', 'Touchez Synchroniser et scannez le PC'],
-      closedTitle: 'Keyfly sur Android', closedText: 'Keyfly est en test fermé sur Google Play : seuls les testeurs invités peuvent l’installer. Les autres peuvent ouvrir la version web.', playTesters: 'Google Play (testeurs)',
+      closedNote: 'Keyfly est en test fermé sur Google Play : si la page est introuvable, c’est que vous n’êtes pas encore testeur.', installPlay: 'Installer depuis Google Play',
       openApp: 'Ouvrir dans Keyfly', opening: 'Ouverture de Keyfly', openingText: 'Android détecté. La synchronisation continue dans l’application.',
       secret: 'Cette page n’envoie le code du QR à aucun serveur.',
       expired: 'Ce QR code a expiré : affichez-en un nouveau sur le PC. ',
@@ -89,7 +90,7 @@
       steps: ['Share', 'Add to Home Screen', 'Add'],
       scanTitle: 'Did Keyfly not open?', scanText: 'Tap “Open in Keyfly”. If the app is not installed, install it from Google Play. Otherwise open Keyfly and scan the QR code from inside the app.',
       scanSteps: ['Open Keyfly', 'Tap Sync and scan the PC'],
-      closedTitle: 'Keyfly on Android', closedText: 'Keyfly is in closed testing on Google Play: only invited testers can install it. Everyone else can open the web app.', playTesters: 'Google Play (testers)',
+      closedNote: 'Keyfly is in closed testing on Google Play: if the page is not found, you are not a tester yet.', installPlay: 'Install from Google Play',
       openApp: 'Open in Keyfly', opening: 'Opening Keyfly', openingText: 'Android detected. The sync goes on in the app.',
       secret: 'This page sends the QR code to no server.',
       expired: 'This QR code has expired: show a new one on the PC. ',
@@ -133,7 +134,7 @@
       document.body.classList.toggle('busy', !!screen.busy);
       byId('screen').setAttribute('aria-busy', screen.busy ? 'true' : 'false');
       byId('title').textContent = screen.title;
-      byId('text').textContent = (expired ? t.expired : '') + (isSync && os === 'ios' ? t.iosSync : '') + screen.text;
+      byId('text').textContent = (expired ? t.expired : '') + (isSync && os === 'ios' ? t.iosSync : '') + screen.text + (os === 'android' && PLAY_CLOSED_TEST ? ' ' + t.closedNote : '');
       byId('badge').hidden = !screen.badge;
       byId('badge').textContent = screen.badge || '';
       var steps = byId('steps');
@@ -162,7 +163,7 @@
         title: store ? t.storeBack : os === 'other' ? t.otherBack : t.webBack,
         text: store ? t.storeBackText : t.backText,
         steps: os === 'ios' ? t.steps : undefined,
-        actions: offerButtons(offer)
+        actions: offerButtons(offer).concat(offer.id === 'play' ? [anchor(webApp.url, t.openWeb, 'btn sec')] : [])
       });
     }
 
@@ -188,15 +189,8 @@
     function mark() { history.replaceState({ keyflyLeft: true }, ''); }
     function left() { return !!(history.state && history.state.keyflyLeft); }
 
-    // Android while Google Play is a closed test: the web app first (no dead end for a visitor who is not a tester), Play for testers.
-    function closedTest() {
-      show({ title: t.closedTitle, text: t.closedText,
-        actions: [anchor(webApp.url, t.openWeb, 'btn pri'), anchor(play.url, t.playTesters, 'btn sec')] });
-    }
-
     function soon() {
-      if (os === 'android') closedTest();
-      else show({ title: t.soon[os][0], text: t.soon[os][1] });
+      show($1);
     }
 
     function row(name, sub, href) {
@@ -215,7 +209,7 @@
         offers.forEach(function (offer) { rows.appendChild(row(names[offer.id][0], names[offer.id][1], offer.url)); });
       } else {
         rows.appendChild(row(t.pc, t.pcSub, store.url));
-        rows.appendChild(row(t.android, PLAY_PUBLISHED ? t.androidSub : t.androidSoon, play.url));
+        rows.appendChild(row(t.android, t.androidSub, play.url));
         rows.appendChild(row(t.iphone, t.iphoneSub, webApp.url));
         rows.appendChild(MAC_DOWNLOAD_URL ? row(t.mac, t.macSub, MAC_DOWNLOAD_URL) : row(t.mac, t.macSoon));
         rows.appendChild(FLATHUB_URL ? row(t.linux, t.linuxSub, FLATHUB_URL) : row(t.linux, t.linuxSoon));
@@ -242,12 +236,12 @@
     function appIntent() {
       return 'intent://sync#Intent;scheme=keyfly;package=' + PACKAGE
         + ';S.link=' + encodeURIComponent(link)
-        + ';S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname + '?app=0') + ';end';
+        + ';S.browser_fallback_url=' + encodeURIComponent(play.url) + ';end'; // app not installed: Google Play, no secret in this address
     }
     // The app did not open (or the visitor came back): offer the tap, Google Play, or the scan from inside the app.
     function blocked() {
       show({ title: t.scanTitle, text: t.scanText, steps: t.scanSteps,
-        actions: [anchor(appIntent(), t.openApp, 'btn pri'), anchor(play.url, PLAY_PUBLISHED ? t.openPlay : t.playTesters, 'btn sec')] });
+        actions: [anchor(play.url, t.installPlay, 'btn pri'), anchor(appIntent(), t.openApp, 'btn sec'), anchor(webApp.url, t.openWeb, 'btn sec')] });
     }
     function openApp() {
       var intent = appIntent();
@@ -281,7 +275,7 @@
     });
 
     if (canOpenApp() && !left()) openApp();
-    else if (left() || offers.length === 0) rest();
+    else if (left() || offers.length === 0 || (isSync && os === 'android' && expired)) rest();
     else if (offers.length === 1) redirect(offers[0]);
     else { rest(); openSheet(true); }
   }
