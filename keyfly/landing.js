@@ -5,7 +5,9 @@
   'use strict';
 
   // One switch per store not published yet: until it is set, the device reads "coming soon".
-  var PLAY_PUBLISHED = false; // true once Keyfly Coffre is on Google Play
+  // Google Play: Keyfly is in closed testing (track alpha) and the listing is not public. While false, Android gets the web app
+  // first and the Play link only as "testers" (same pattern as PLAY_PUBLIC of /ac/pair); true once the listing is public.
+  var PLAY_PUBLISHED = false;
   var MAC_DOWNLOAD_URL = ''; // the direct .dmg download, once published (not the Mac App Store, like Asimov AC)
   var FLATHUB_URL = ''; // the Flathub page, once published
 
@@ -44,24 +46,25 @@
     fr: {
       storeTitle: 'Ouverture du Microsoft Store', storeText: 'Windows détecté. Keyfly s’installe et se met à jour par le Store.',
       playTitle: 'Ouverture de Google Play', playText: 'Android détecté.',
-      webTitle: 'Ouverture de Keyfly Coffre', iosText: 'iPhone détecté. Ensuite : Partager, puis Sur l’écran d’accueil.',
-      otherText: 'Keyfly Coffre s’ouvre en version web.',
+      webTitle: 'Ouverture de Keyfly', iosText: 'iPhone détecté. Ensuite : Partager, puis Sur l’écran d’accueil.',
+      otherText: 'Keyfly s’ouvre en version web.',
       storeBack: 'Le Store ne s’est pas ouvert ?', storeBackText: 'Rien ne s’ouvrira tout seul. Utilisez un des boutons ci-dessous.',
-      playBack: 'Installer Keyfly Coffre', webBack: 'Installer Keyfly Coffre',
+      playBack: 'Installer Keyfly', webBack: 'Installer Keyfly',
       backText: 'La page ne s’est pas ouverte, ou vous êtes revenu ici.',
-      otherBack: 'Keyfly Coffre, version web',
-      soon: { android: ['Bientôt sur Google Play', 'Keyfly Coffre pour Android n’est pas encore publié.'], mac: ['Bientôt en téléchargement pour Mac', 'Keyfly pour Mac n’est pas encore publié.'], linux: ['Bientôt sur Flathub', 'Keyfly pour Linux n’est pas encore publié.'] },
+      otherBack: 'Keyfly, version web',
+      soon: { mac: ['Bientôt en téléchargement pour Mac', 'Keyfly pour Mac n’est pas encore publié.'], linux: ['Bientôt sur Flathub', 'Keyfly pour Linux n’est pas encore publié.'] },
       macTitle: 'Téléchargement pour Mac', macText: 'Mac détecté.', linuxTitle: 'Ouverture de Flathub', linuxText: 'Linux détecté.',
       openMac: 'Télécharger pour Mac', openLinux: 'Ouvrir Flathub',
-      openStore: 'Ouvrir le Microsoft Store', storeWeb: 'Page web du Store', openPlay: 'Ouvrir Google Play', openWeb: 'Ouvrir Keyfly Coffre',
+      openStore: 'Ouvrir le Microsoft Store', storeWeb: 'Page web du Store', openPlay: 'Ouvrir Google Play', openWeb: 'Ouvrir Keyfly (version web)',
       cancel: 'Annuler', wrong: 'Pas le bon appareil ?', choose: 'Choisir', chooseTitle: 'Choisir l’appareil à équiper', close: 'Fermer',
-      pc: 'PC Windows', pcSub: 'Keyfly · Microsoft Store', android: 'Android', androidSub: 'Keyfly Coffre · Google Play', androidSoon: 'Keyfly Coffre · bientôt sur Google Play',
-      iphone: 'iPhone', iphoneSub: 'Keyfly Coffre · web, écran d’accueil', otherDevice: 'Autre appareil', otherSub: 'Keyfly Coffre · version web',
+      pc: 'PC Windows', pcSub: 'Keyfly · Microsoft Store', android: 'Android', androidSub: 'Keyfly · Google Play', androidSoon: 'Keyfly · Google Play (test fermé, testeurs)',
+      iphone: 'iPhone', iphoneSub: 'Keyfly · web, écran d’accueil', otherDevice: 'Autre appareil', otherSub: 'Keyfly · version web',
       mac: 'Mac', macSub: 'Keyfly · téléchargement', macSoon: 'Keyfly · bientôt en téléchargement', linux: 'Linux', linuxSub: 'Keyfly · Flathub', linuxSoon: 'Keyfly · bientôt sur Flathub',
       steps: ['Partager', 'Sur l’écran d’accueil', 'Ajouter'],
-      scanTitle: 'Scannez depuis Keyfly Coffre', scanText: 'Si l’application est installée, ouvrez-la et scannez le QR code depuis elle, pas avec l’appareil photo.',
-      scanSteps: ['Ouvrez Keyfly Coffre', 'Touchez Synchroniser et scannez le PC'],
-      openApp: 'Ouvrir dans Keyfly Coffre', opening: 'Ouverture de Keyfly Coffre', openingText: 'Android détecté. La synchronisation continue dans l’application.',
+      scanTitle: 'Keyfly ne s’est pas ouvert ?', scanText: 'Touchez « Ouvrir dans Keyfly ». Si l’application n’est pas installée, installez-la depuis Google Play. Sinon, ouvrez Keyfly et scannez le QR code depuis l’application.',
+      scanSteps: ['Ouvrez Keyfly', 'Touchez Synchroniser et scannez le PC'],
+      closedTitle: 'Keyfly sur Android', closedText: 'Keyfly est en test fermé sur Google Play : seuls les testeurs invités peuvent l’installer. Les autres peuvent ouvrir la version web.', playTesters: 'Google Play (testeurs)',
+      openApp: 'Ouvrir dans Keyfly', opening: 'Ouverture de Keyfly', openingText: 'Android détecté. La synchronisation continue dans l’application.',
       secret: 'Cette page n’envoie le code du QR à aucun serveur.',
       expired: 'Ce QR code a expiré : affichez-en un nouveau sur le PC. ',
       iosSync: 'La synchronisation n’est pas encore possible depuis un iPhone. '
@@ -69,24 +72,25 @@
     en: {
       storeTitle: 'Opening Microsoft Store', storeText: 'Windows detected. Keyfly installs and updates through the Store.',
       playTitle: 'Opening Google Play', playText: 'Android detected.',
-      webTitle: 'Opening Keyfly Coffre', iosText: 'iPhone detected. Next: Share, then Add to Home Screen.',
-      otherText: 'Keyfly Coffre opens as a web app.',
+      webTitle: 'Opening Keyfly', iosText: 'iPhone detected. Next: Share, then Add to Home Screen.',
+      otherText: 'Keyfly opens as a web app.',
       storeBack: 'Did the Store not open?', storeBackText: 'Nothing will open by itself. Use one of the buttons below.',
-      playBack: 'Install Keyfly Coffre', webBack: 'Install Keyfly Coffre',
+      playBack: 'Install Keyfly', webBack: 'Install Keyfly',
       backText: 'The page did not open, or you came back here.',
-      otherBack: 'Keyfly Coffre, web app',
-      soon: { android: ['Coming soon on Google Play', 'Keyfly Coffre for Android is not published yet.'], mac: ['Download for Mac coming soon', 'Keyfly for Mac is not published yet.'], linux: ['Coming soon on Flathub', 'Keyfly for Linux is not published yet.'] },
+      otherBack: 'Keyfly, web app',
+      soon: { mac: ['Download for Mac coming soon', 'Keyfly for Mac is not published yet.'], linux: ['Coming soon on Flathub', 'Keyfly for Linux is not published yet.'] },
       macTitle: 'Downloading for Mac', macText: 'Mac detected.', linuxTitle: 'Opening Flathub', linuxText: 'Linux detected.',
       openMac: 'Download for Mac', openLinux: 'Open Flathub',
-      openStore: 'Open Microsoft Store', storeWeb: 'Store web page', openPlay: 'Open Google Play', openWeb: 'Open Keyfly Coffre',
+      openStore: 'Open Microsoft Store', storeWeb: 'Store web page', openPlay: 'Open Google Play', openWeb: 'Open Keyfly (web app)',
       cancel: 'Cancel', wrong: 'Wrong device?', choose: 'Choose', chooseTitle: 'Choose the device to set up', close: 'Close',
-      pc: 'Windows PC', pcSub: 'Keyfly · Microsoft Store', android: 'Android', androidSub: 'Keyfly Coffre · Google Play', androidSoon: 'Keyfly Coffre · coming soon on Google Play',
-      iphone: 'iPhone', iphoneSub: 'Keyfly Coffre · web, Home Screen', otherDevice: 'Other device', otherSub: 'Keyfly Coffre · web app',
+      pc: 'Windows PC', pcSub: 'Keyfly · Microsoft Store', android: 'Android', androidSub: 'Keyfly · Google Play', androidSoon: 'Keyfly · Google Play (closed test, testers)',
+      iphone: 'iPhone', iphoneSub: 'Keyfly · web, Home Screen', otherDevice: 'Other device', otherSub: 'Keyfly · web app',
       mac: 'Mac', macSub: 'Keyfly · download', macSoon: 'Keyfly · download coming soon', linux: 'Linux', linuxSub: 'Keyfly · Flathub', linuxSoon: 'Keyfly · coming soon on Flathub',
       steps: ['Share', 'Add to Home Screen', 'Add'],
-      scanTitle: 'Scan from Keyfly Coffre', scanText: 'If the app is installed, open it and scan the QR code from it, not with the camera.',
-      scanSteps: ['Open Keyfly Coffre', 'Tap Sync and scan the PC'],
-      openApp: 'Open in Keyfly Coffre', opening: 'Opening Keyfly Coffre', openingText: 'Android detected. The sync goes on in the app.',
+      scanTitle: 'Did Keyfly not open?', scanText: 'Tap “Open in Keyfly”. If the app is not installed, install it from Google Play. Otherwise open Keyfly and scan the QR code from inside the app.',
+      scanSteps: ['Open Keyfly', 'Tap Sync and scan the PC'],
+      closedTitle: 'Keyfly on Android', closedText: 'Keyfly is in closed testing on Google Play: only invited testers can install it. Everyone else can open the web app.', playTesters: 'Google Play (testers)',
+      openApp: 'Open in Keyfly', opening: 'Opening Keyfly', openingText: 'Android detected. The sync goes on in the app.',
       secret: 'This page sends the QR code to no server.',
       expired: 'This QR code has expired: show a new one on the PC. ',
       iosSync: 'Sync is not possible from an iPhone yet. '
@@ -184,10 +188,15 @@
     function mark() { history.replaceState({ keyflyLeft: true }, ''); }
     function left() { return !!(history.state && history.state.keyflyLeft); }
 
+    // Android while Google Play is a closed test: the web app first (no dead end for a visitor who is not a tester), Play for testers.
+    function closedTest() {
+      show({ title: t.closedTitle, text: t.closedText,
+        actions: [anchor(webApp.url, t.openWeb, 'btn pri'), anchor(play.url, t.playTesters, 'btn sec')] });
+    }
+
     function soon() {
-      show(isSync && os === 'android'
-        ? { title: t.scanTitle, text: t.scanText, steps: t.scanSteps, badge: t.soon.android[0] }
-        : { title: t.soon[os][0], text: t.soon[os][1] });
+      if (os === 'android') closedTest();
+      else show({ title: t.soon[os][0], text: t.soon[os][1] });
     }
 
     function row(name, sub, href) {
@@ -206,7 +215,7 @@
         offers.forEach(function (offer) { rows.appendChild(row(names[offer.id][0], names[offer.id][1], offer.url)); });
       } else {
         rows.appendChild(row(t.pc, t.pcSub, store.url));
-        rows.appendChild(PLAY_PUBLISHED ? row(t.android, t.androidSub, play.url) : row(t.android, t.androidSoon));
+        rows.appendChild(row(t.android, PLAY_PUBLISHED ? t.androidSub : t.androidSoon, play.url));
         rows.appendChild(row(t.iphone, t.iphoneSub, webApp.url));
         rows.appendChild(MAC_DOWNLOAD_URL ? row(t.mac, t.macSub, MAC_DOWNLOAD_URL) : row(t.mac, t.macSoon));
         rows.appendChild(FLATHUB_URL ? row(t.linux, t.linuxSub, FLATHUB_URL) : row(t.linux, t.linuxSoon));
@@ -217,7 +226,8 @@
 
     // The screen of this device when nothing is to be opened by itself.
     function rest() {
-      if (offers.length === 0) soon();
+      if (canOpenApp()) blocked();
+      else if (offers.length === 0) soon();
       else if (offers.length === 1) fallback(offers[0]);
       else {
         var button = element('button', t.choose, 'btn pri');
@@ -228,15 +238,20 @@
     }
 
     // Sync on Android: hand the link to the app, only to our package. The fallback address carries no secret.
-    function openApp() {
-      var intent = 'intent://sync#Intent;scheme=keyfly;package=' + PACKAGE
+    function canOpenApp() { return isSync && os === 'android' && !!link && !expired; }
+    function appIntent() {
+      return 'intent://sync#Intent;scheme=keyfly;package=' + PACKAGE
         + ';S.link=' + encodeURIComponent(link)
         + ';S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname + '?app=0') + ';end';
+    }
+    // The app did not open (or the visitor came back): offer the tap, Google Play, or the scan from inside the app.
+    function blocked() {
+      show({ title: t.scanTitle, text: t.scanText, steps: t.scanSteps,
+        actions: [anchor(appIntent(), t.openApp, 'btn pri'), anchor(play.url, PLAY_PUBLISHED ? t.openPlay : t.playTesters, 'btn sec')] });
+    }
+    function openApp() {
+      var intent = appIntent();
       show({ busy: true, title: t.opening, text: t.openingText });
-      function blocked() {
-        show({ title: t.scanTitle, text: t.scanText, steps: t.scanSteps, badge: PLAY_PUBLISHED ? '' : t.soon.android[0],
-          actions: [anchor(intent, t.openApp, 'btn pri')].concat(PLAY_PUBLISHED ? [anchor(play.url, t.openPlay, 'btn sec')] : []) });
-      }
       timer = setTimeout(function () {
         mark();
         location.assign(intent);
@@ -265,7 +280,7 @@
       if (event.persisted) { clearTimeout(timer); rest(); }
     });
 
-    if (isSync && os === 'android' && link && !expired && !left()) openApp();
+    if (canOpenApp() && !left()) openApp();
     else if (left() || offers.length === 0) rest();
     else if (offers.length === 1) redirect(offers[0]);
     else { rest(); openSheet(true); }
